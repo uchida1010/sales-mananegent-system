@@ -19,13 +19,12 @@ export const ClosingDay = {
 /**
  * 担当者 画面上に表示する担当者です。
  * 取引先は誰が担当するのかを管理します。
+ * @nullable
  */
 export type CustomerResourcePersonInCharge = {
-  /** @nullable */
-  id: number | null;
-  /** @nullable */
-  name: string | null;
-};
+  id: number;
+  name: string;
+} | null;
 
 /**
  * リード獲得元 画面上に表示するリード獲得元
@@ -35,11 +34,12 @@ export type CustomerResourcePersonInCharge = {
  * - HP
  * - 営業
  * - 紹介
+ * @nullable
  */
 export type CustomerResourceLeadSource = {
   id: number;
   name: string;
-};
+} | null;
 
 export interface CustomerResource {
   /** 取引先ID システム内で取引先を一意で識別する番号です。 */
@@ -54,6 +54,7 @@ export interface CustomerResource {
   /**
      * 担当者 画面上に表示する担当者です。
      * 取引先は誰が担当するのかを管理します。
+     * @nullable
      */
   person_in_charge?: CustomerResourcePersonInCharge;
   /**
@@ -64,6 +65,7 @@ export interface CustomerResource {
      * - HP
      * - 営業
      * - 紹介
+     * @nullable
      */
   lead_source?: CustomerResourceLeadSource;
 }
@@ -301,7 +303,7 @@ export interface CustomerStoreRequest {
      * @maxLength 255
      * @nullable
      */
-  kana?: string | null;
+  name_kana?: string | null;
   /**
      * 取引先名の略称を指定します。 新規登録する取引先名の略称を指定してください。
      * 必要がない場合は省略できます。
@@ -364,7 +366,7 @@ export interface CustomerStoreRequest {
   /**
      * リード獲得元を指定します。 新規登録する取引先のリード獲得元IDを指定してください。
      * lead_sourcesテーブルに登録されているIDのみ指定できます。
-     * 必要がない場合は省略できます。
+     * リード獲得元の入力は必須です。
      *
      * 入力例：
      * - 1
@@ -392,114 +394,16 @@ export interface CustomerStoreRequest {
      * @nullable
      */
   remarks?: string | null;
-  /**
-     * 支払方法の種類を指定します。 新規登録する取引先の支払方法を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - closing（締め払い）
-     * - each_time（都度払い）
-     */
-  payment_type?: TermsType;
-  /**
-     * 支払締日の種類を指定します。 新規登録する取引先の支払締日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 10（10日締め）
-     * - 15（15日締め）
-     * - 20（20日締め）
-     * - 25（25日締め）
-     * - end_of_month（月末締め）
-     */
-  payment_closing_day?: ClosingDay;
-  /**
-     * 支払月の種類を指定します。 新規登録する取引先の支払月を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - next_month（翌月）
-     * - month_after_next（翌々月）
-     */
-  payment_month?: PaymentMonth;
-  /**
-     * 支払日の種類を指定します。 新規登録する取引先の支払日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 5（5日払い）
-     * - 10（10日払い）
-     * - 15（15日払い）
-     * - 20（20日払い）
-     * - 25（25日払い）
-     * - end_of_month（月末払い）
-     */
-  payment_day?: PaymentDay;
-  /**
-     * 支払期日の種類を指定します。 新規登録する取引先の支払期日の種類を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - advance（前金）
-     * - three_business_days（3営業日）
-     * - seven_business_days（7営業日）
-     * - immediate（都度／即時）
-     */
-  payment_due_type?: DueType;
-  /**
-     * 請求方法の種類を指定します。 新規登録する取引先の請求方法を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - closing（締め請求）
-     * - each_time（都度請求）
-     */
-  billing_type?: TermsType;
-  /**
-     * 請求締日の種類を指定します。 新規登録する取引先の請求締日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 10（10日締め）
-     * - 15（15日締め）
-     * - 20（20日締め）
-     * - 25（25日締め）
-     * - end_of_month（月末締め）
-     */
-  billing_closing_day?: ClosingDay;
-  /**
-     * 請求に対する支払月の種類を指定します。 新規登録する取引先の請求に対する支払月を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - next_month（翌月）
-     * - month_after_next（翌々月）
-     */
-  billing_payment_month?: PaymentMonth;
-  /**
-     * 請求に対する支払日の種類を指定します。 新規登録する取引先の請求に対する支払日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 5（5日払い）
-     * - 10（10日払い）
-     * - 15（15日払い）
-     * - 20（20日払い）
-     * - 25（25日払い）
-     * - end_of_month（月末払い）
-     */
-  billing_payment_day?: PaymentDay;
-  /**
-     * 請求に対する支払期日の種類を指定します。 新規登録する取引先の請求に対する支払期日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - advance（前金）
-     * - three_business_days（3営業日）
-     * - seven_business_days（7営業日）
-     * - immediate（都度／即時）
-     */
-  billing_due_type?: DueType;
+  payment_type?: TermsType | null;
+  payment_closing_day?: ClosingDay | null;
+  payment_month?: PaymentMonth | null;
+  payment_day?: PaymentDay | null;
+  payment_due_type?: DueType | null;
+  billing_type?: TermsType | null;
+  billing_closing_day?: ClosingDay | null;
+  billing_payment_month?: PaymentMonth | null;
+  billing_payment_day?: PaymentDay | null;
+  billing_due_type?: DueType | null;
   /**
      * 取引先の取引先担当者情報を指定します。 新規登録する取引先に紐づく取引先担当者情報を配列で指定してください。
      * 取引先担当者は最低1件以上の登録が必須です。
@@ -719,7 +623,7 @@ export interface CustomerUpdateRequest {
      * @maxLength 255
      * @nullable
      */
-  kana?: string | null;
+  name_kana?: string | null;
   /**
      * 取引先名の略称を指定します。 新規登録する取引先名の略称を指定してください。
      * 必要がない場合は省略できます。
@@ -782,7 +686,7 @@ export interface CustomerUpdateRequest {
   /**
      * リード獲得元を指定します。 新規登録する取引先のリード獲得元IDを指定してください。
      * lead_sourcesテーブルに登録されているIDのみ指定できます。
-     * 必要がない場合は省略できます。
+     * リード獲得元の入力は必須です。
      *
      * 入力例：
      * - 1
@@ -810,114 +714,16 @@ export interface CustomerUpdateRequest {
      * @nullable
      */
   remarks?: string | null;
-  /**
-     * 支払方法の種類を指定します。 新規登録する取引先の支払方法を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - closing（締め払い）
-     * - each_time（都度払い）
-     */
-  payment_type?: TermsType;
-  /**
-     * 支払締日の種類を指定します。 新規登録する取引先の支払締日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 10（10日締め）
-     * - 15（15日締め）
-     * - 20（20日締め）
-     * - 25（25日締め）
-     * - end_of_month（月末締め）
-     */
-  payment_closing_day?: ClosingDay;
-  /**
-     * 支払月の種類を指定します。 新規登録する取引先の支払月を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - next_month（翌月）
-     * - month_after_next（翌々月）
-     */
-  payment_month?: PaymentMonth;
-  /**
-     * 支払日の種類を指定します。 新規登録する取引先の支払日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 5（5日払い）
-     * - 10（10日払い）
-     * - 15（15日払い）
-     * - 20（20日払い）
-     * - 25（25日払い）
-     * - end_of_month（月末払い）
-     */
-  payment_day?: PaymentDay;
-  /**
-     * 支払期日の種類を指定します。 新規登録する取引先の支払期日の種類を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - advance（前金）
-     * - three_business_days（3営業日）
-     * - seven_business_days（7営業日）
-     * - immediate（都度／即時）
-     */
-  payment_due_type?: DueType;
-  /**
-     * 請求方法の種類を指定します。 新規登録する取引先の請求方法を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - closing（締め請求）
-     * - each_time（都度請求）
-     */
-  billing_type?: TermsType;
-  /**
-     * 請求締日の種類を指定します。 新規登録する取引先の請求締日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 10（10日締め）
-     * - 15（15日締め）
-     * - 20（20日締め）
-     * - 25（25日締め）
-     * - end_of_month（月末締め）
-     */
-  billing_closing_day?: ClosingDay;
-  /**
-     * 請求に対する支払月の種類を指定します。 新規登録する取引先の請求に対する支払月を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - next_month（翌月）
-     * - month_after_next（翌々月）
-     */
-  billing_payment_month?: PaymentMonth;
-  /**
-     * 請求に対する支払日の種類を指定します。 新規登録する取引先の請求に対する支払日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 5（5日払い）
-     * - 10（10日払い）
-     * - 15（15日払い）
-     * - 20（20日払い）
-     * - 25（25日払い）
-     * - end_of_month（月末払い）
-     */
-  billing_payment_day?: PaymentDay;
-  /**
-     * 請求に対する支払期日の種類を指定します。 新規登録する取引先の請求に対する支払期日を指定してください。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - advance（前金）
-     * - three_business_days（3営業日）
-     * - seven_business_days（7営業日）
-     * - immediate（都度／即時）
-     */
-  billing_due_type?: DueType;
+  payment_type?: TermsType | null;
+  payment_closing_day?: ClosingDay | null;
+  payment_month?: PaymentMonth | null;
+  payment_day?: PaymentDay | null;
+  payment_due_type?: DueType | null;
+  billing_type?: TermsType | null;
+  billing_closing_day?: ClosingDay | null;
+  billing_payment_month?: PaymentMonth | null;
+  billing_payment_day?: PaymentDay | null;
+  billing_due_type?: DueType | null;
   /**
      * 取引先の取引先担当者情報を指定します。 新規登録する取引先に紐づく取引先担当者情報を配列で指定してください。
      * 取引先担当者は最低1件以上の登録が必須です。
@@ -1469,17 +1275,15 @@ keyword?: string;
 /**
  * ユーザーコードで検索します。 完全一致検索を行います。
  * ユーザーコードを指定してください。
- * 「E + 3桁の数字」で指定します。
  *
  * 検索例：
- * - E001
- * - E022
- * @pattern ^E\d{3}$
+ * - 1
+ * - 22
  */
 userCode?: string;
 /**
- * メールアドレスで検索します。 部分一致検索を行います。
- * 入力した文字列がメールアドレスの一部に含まれるユーザーを取得します。
+ * メールアドレスで検索します。 完全一致検索を行います。
+ * 指定したメールアドレスを持つユーザーを取得します。
  *
  * 検索例：
  * - tanaka@example.com
