@@ -58,7 +58,7 @@ class CustomerUpdateRequest extends FormRequest
              *
              * @example たなかきんぞくかぶしきかいしゃ
              */
-            'kana' => ['nullable', 'string', 'max:255'],
+            'name_kana' => ['nullable', 'string', 'max:255'],
 
             /**
              * 取引先名の略称を指定します。
@@ -140,7 +140,7 @@ class CustomerUpdateRequest extends FormRequest
              *
              * 新規登録する取引先のリード獲得元IDを指定してください。
              * lead_sourcesテーブルに登録されているIDのみ指定できます。
-             * 必要がない場合は省略できます。
+             * リード獲得元の入力は必須です。
              *
              * 入力例：
              * - 1
@@ -194,6 +194,8 @@ class CustomerUpdateRequest extends FormRequest
              * - closing（締め払い）
              * - each_time（都度払い）
              *
+             * @var TermsType|null
+             *
              * @example closing
              */
             'payment_type' => ['nullable', Rule::enum(TermsType::class)],
@@ -211,6 +213,8 @@ class CustomerUpdateRequest extends FormRequest
              * - 25（25日締め）
              * - end_of_month（月末締め）
              *
+             * @var ClosingDay|null
+             *
              * @example end_of_month
              */
             'payment_closing_day' => ['nullable', Rule::enum(ClosingDay::class)],
@@ -224,6 +228,8 @@ class CustomerUpdateRequest extends FormRequest
              * 入力例：
              * - next_month（翌月）
              * - month_after_next（翌々月）
+             *
+             * @var PaymentMonth|null
              *
              * @example next_month
              */
@@ -243,6 +249,8 @@ class CustomerUpdateRequest extends FormRequest
              * - 25（25日払い）
              * - end_of_month（月末払い）
              *
+             * @var PaymentDay|null
+             *
              * @example end_of_month
              */
             'payment_day' => ['nullable', Rule::enum(PaymentDay::class)],
@@ -258,6 +266,8 @@ class CustomerUpdateRequest extends FormRequest
              * - three_business_days（3営業日）
              * - seven_business_days（7営業日）
              * - immediate（都度／即時）
+             *
+             * @var DueType|null
              *
              * @example seven_business_days
              */
@@ -279,6 +289,8 @@ class CustomerUpdateRequest extends FormRequest
              * - closing（締め請求）
              * - each_time（都度請求）
              *
+             * @var TermsType|null
+             *
              * @example closing
              */
             'billing_type' => ['nullable', Rule::enum(TermsType::class)],
@@ -296,6 +308,8 @@ class CustomerUpdateRequest extends FormRequest
              * - 25（25日締め）
              * - end_of_month（月末締め）
              *
+             * @var ClosingDay|null
+             *
              * @example end_of_month
              */
             'billing_closing_day' => ['nullable', Rule::enum(ClosingDay::class)],
@@ -309,6 +323,8 @@ class CustomerUpdateRequest extends FormRequest
              * 入力例：
              * - next_month（翌月）
              * - month_after_next（翌々月）
+             *
+             * @var PaymentMonth|null
              *
              * @example next_month
              */
@@ -328,6 +344,8 @@ class CustomerUpdateRequest extends FormRequest
              * - 25（25日払い）
              * - end_of_month（月末払い）
              *
+             * @var PaymentDay|null
+             *
              * @example end_of_month
              */
             'billing_payment_day' => ['nullable', Rule::enum(PaymentDay::class)],
@@ -343,6 +361,8 @@ class CustomerUpdateRequest extends FormRequest
              * - three_business_days（3営業日）
              * - seven_business_days（7営業日）
              * - immediate（都度／即時）
+             *
+             * @var DueType|null
              *
              * @example seven_business_days
              */
@@ -625,7 +645,7 @@ class CustomerUpdateRequest extends FormRequest
     {
         return [
             'name' => '取引先名',
-            'kana' => 'よみがな',
+            'name_kana' => 'よみがな',
             'short_name' => '略称',
             'address' => '住所',
             'tel' => '電話番号',
