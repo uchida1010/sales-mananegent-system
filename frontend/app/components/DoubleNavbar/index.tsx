@@ -16,6 +16,7 @@ import {
 import { Title, Tooltip, UnstyledButton } from "@mantine/core";
 import classes from "./DoubleNavbar.module.css";
 import { useLogout } from "../../hooks/useLogout";
+import { Link } from "react-router";
 
 const mainLinksMockdata = [
   { icon: IconGauge, label: "ダッシュボード" },
@@ -27,7 +28,15 @@ const mainLinksMockdata = [
   { icon: IconPackage, label: "商品管理" },
 ];
 
-const linksMockdata = ["ダッシュボード", "ユーザー", "取引先", "連絡先", "受注", "発注", "商品"];
+const linksMockdata = [
+  { label: "ダッシュボード", to: "/dashboard" },
+  { label: "ユーザー", to: "/user" },
+  { label: "取引先", to: "/customer" },
+  { label: "連絡先", to: "/contact" },
+  { label: "受注", to: "/order" },
+  { label: "発注", to: "/purchase" },
+  { label: "商品", to: "/product" },
+];
 
 export function DoubleNavbar() {
   const [active, setActive] = useState("販売管理システム");
@@ -56,15 +65,16 @@ export function DoubleNavbar() {
 
   const links = linksMockdata.map((link) => (
     <UnstyledButton
-      type="button"
+      component={Link}
+      to={link.to}
       className={classes.link}
-      data-active={activeLink === link || undefined}
+      data-active={activeLink === link.label || undefined}
       onClick={() => {
-        setActiveLink(link);
+        setActiveLink(link.label);
       }}
-      key={link}
+      key={link.label}
     >
-      {link}
+      {link.label}
     </UnstyledButton>
   ));
 
