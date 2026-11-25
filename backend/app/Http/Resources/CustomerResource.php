@@ -52,7 +52,7 @@ class CustomerResource extends JsonResource
              * 画面上に表示する担当者です。
              * 取引先は誰が担当するのかを管理します。
              *
-             * @var array{id: int|null, name: string|null}
+             * @var array{id: int, name: string}|null
              *
              * @example {"id": 1, "name": "山田太郎"}
              */
@@ -74,7 +74,7 @@ class CustomerResource extends JsonResource
              * - 営業
              * - 紹介
              *
-             * @var array{id: int, name: string}
+             * @var array{id: int, name: string}|null
              *
              * @example {"id": 1, "name": "HP"}
              */
