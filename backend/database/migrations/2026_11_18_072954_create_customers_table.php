@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->string('name')->comment('取引先名');
-            $table->string('kana')->nullable()->comment('よみがな');
+            $table->string('name_kana')->nullable()->comment('よみがな');
             $table->string('short_name')->nullable()->comment('略称');
             $table->string('address')->nullable()->comment('住所');
             $table->string('tel', 20)->nullable()->comment('電話番号');
