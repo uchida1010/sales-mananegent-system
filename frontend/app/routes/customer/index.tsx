@@ -1,11 +1,66 @@
 import "../../app.css";
 import { DoubleNavbar } from "../../components/DoubleNavbar";
+import type { Route } from "./+types/index";
+import { customerIndex } from "~/api/salesManagementSystem";
+import { useNavigate, redirect } from "react-router";
+import {
+  buildCustomerIndexParams,
+  parseCustomerSearchParams,
+  toSearchForm,
+  useCustomerSearch,
+  type CustomerSearchData,
+} from "./useCustomerSearch";
+import Axios from "axios";
 
 export function meta() {
   return [{ title: "取引先一覧ページ" }, { name: "description", content: "Customer Index Page" }];
 }
 
-export default function CustomerIndex() {
+export async function clientLoader({
+  request,
+}: Route.ClientLoaderArgs): Promise<CustomerSearchData & { searchKey: string }> {
+  const url = new URL(request.url);
+  const searchParams = parseCustomerSearchParams(url.searchParams);
+
+  try {
+    const [customersResponse] = await Promise.all([
+      customerIndex(buildCustomerIndexParams(searchParams)),
+    ]);
+
+    return {
+      searchKey: url.search,
+      searchForm: toSearchForm(searchParams),
+      page: searchParams.page,
+      totalPages: customersResponse.meta.last_page,
+      customers: customersResponse.data,
+    };
+  } catch (error) {
+    if (Axios.isAxiosError(error) && error.response?.status === 401) {
+      throw redirect("/login");
+    }
+
+    throw error;
+  }
+}
+
+export default function CustomerIndex({
+  loaderData,
+}: {
+  loaderData: Awaited<ReturnType<typeof clientLoader>>;
+}) {
+  const {
+    customers,
+    searchForm,
+    setSearchForm,
+    page,
+    totalPages,
+    handleSearch,
+    handlePageChange,
+    clearSearch,
+  } = useCustomerSearch(loaderData);
+
+  const navigate = useNavigate();
+
   return (
     <>
       <div className="flex min-h-screen bg-gray-100">
@@ -22,7 +77,18 @@ export default function CustomerIndex() {
             <input
               type="search"
               placeholder="取引先名、よみがなで検索"
-              value=""
+              value={searchForm.keyword}
+              onChange={(e) =>
+                setSearchForm({
+                  ...searchForm,
+                  keyword: e.target.value,
+                })
+              }
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleSearch();
+                }
+              }}
               className="w-52 rounded-sm border border-gray-300 bg-white px-3 py-1 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 placeholder:text-sm"
             />
           </div>
@@ -41,10 +107,17 @@ export default function CustomerIndex() {
                 <input
                   id="id"
                   type="number"
-                  value=""
+                  placeholder="0"
+                  value={searchForm.id}
+                  onChange={(e) =>
+                    setSearchForm({
+                      ...searchForm,
+                      id: e.target.value,
+                    })
+                  }
                   className="w-20 rounded-md border border-gray-300 px-3 py-1 text-sm
-             placeholder:text-sm placeholder:text-gray-400
-             focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                placeholder:text-sm placeholder:text-gray-400
+                focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
               </div>
 
@@ -55,7 +128,14 @@ export default function CustomerIndex() {
                 <input
                   id="address"
                   type="text"
-                  value=""
+                  placeholder="0"
+                  value={searchForm.address}
+                  onChange={(e) =>
+                    setSearchForm({
+                      ...searchForm,
+                      address: e.target.value,
+                    })
+                  }
                   className="w-64 rounded-md border border-gray-300 px-3 py-1 text-sm
                 placeholder:text-sm placeholder:text-gray-400
                 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
@@ -69,9 +149,15 @@ export default function CustomerIndex() {
                   id="email"
                   type="email"
                   placeholder="example@company.com"
-                  value=""
+                  value={searchForm.email}
+                  onChange={(e) =>
+                    setSearchForm({
+                      ...searchForm,
+                      email: e.target.value,
+                    })
+                  }
                   className="w-64 rounded-md border border-gray-300 px-3 py-1 text-sm
-             placeholder:text-sm placeholder:text-gray-400
+                placeholder:text-sm placeholder:text-gray-400
              focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
               </div>
@@ -83,19 +169,25 @@ export default function CustomerIndex() {
                   id="telFax"
                   type="text"
                   placeholder="123-456-789"
-                  value=""
+                  value={searchForm.teLFax}
+                  onChange={(e) =>
+                    setSearchForm({
+                      ...searchForm,
+                      teLFax: e.target.value,
+                    })
+                  }
                   className="w-48 rounded-md border border-gray-300 px-3 py-1 text-sm
              placeholder:text-sm placeholder:text-gray-400
              focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
               </div>
               <div className="flex flex-col">
-                <label className="mb-1 text-gray-600" htmlFor="person_in_charge_id">
+                <label className="mb-1 text-gray-600" htmlFor="person-in-charge-id">
                   <div className="text-sm font-medium">担当</div>
                 </label>
 
                 <select
-                  id="person_in_charge_id"
+                  id="person-in-charge-id"
                   value=""
                   className="w-48 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm
          focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
@@ -110,12 +202,12 @@ export default function CustomerIndex() {
                 </select>
               </div>
               <div className="flex flex-col">
-                <label className="mb-1 text-gray-600" htmlFor="lead_source_id">
+                <label className="mb-1 text-gray-600" htmlFor="lead-source-id">
                   <div className="text-sm font-medium">リード獲得元</div>
                 </label>
 
                 <select
-                  id="lead_source_id"
+                  id="lead-source-id"
                   value=""
                   className="w-48 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm
          focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
