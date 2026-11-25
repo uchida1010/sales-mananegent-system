@@ -38,7 +38,12 @@ class CustomerController extends Controller
         if ($request->filled('address')) {
             $address = $request->address;
 
-            $query->where('address', 'like', "%{$address}%");
+            $query->where(function ($q) use ($address) {
+                $q->where('address', 'like', "%{$address}%")
+                    ->orWhereHas('deliveryAddresses', function ($q) use ($address) {
+                        $q->where('address', 'like', "%{$address}%");
+                    });
+            });
         }
 
         if ($request->filled('email')) {
