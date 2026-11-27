@@ -234,18 +234,18 @@
                         "in": "query",
                         "description": "\u62c5\u5f53\u8005ID\u3067\u691c\u7d22\u3057\u307e\u3059\u3002 \u5b8c\u5168\u4e00\u81f4\u691c\u7d22\u3092\u884c\u3044\u307e\u3059\u3002\n\u5165\u529b\u3057\u305f\u62c5\u5f53\u8005ID\u3092\u6301\u3064\u53d6\u5f15\u5148\u306e\u307f\u53d6\u5f97\u3057\u307e\u3059\u3002\n\n\u62c5\u5f53\u8005ID\u306f users \u30c6\u30fc\u30d6\u30eb\u306e\u4e3b\u30ad\u30fc\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\n\u6307\u5b9a\u4f8b\uff1a\n- 1 : \u5c71\u7530\u592a\u90ce\n- 2 : \u7530\u4e2d\u82b1\u5b50",
                         "schema": {
-                            "type": "string"
+                            "type": "integer"
                         },
-                        "example": "1"
+                        "example": 1
                     },
                     {
                         "name": "leadSourceId",
                         "in": "query",
                         "description": "\u30ea\u30fc\u30c9\u7372\u5f97\u5143ID\u3067\u691c\u7d22\u3057\u307e\u3059\u3002 \u5b8c\u5168\u4e00\u81f4\u691c\u7d22\u3092\u884c\u3044\u307e\u3059\u3002\n\u5165\u529b\u3057\u305f\u30ea\u30fc\u30c9\u7372\u5f97\u5143ID\u3092\u6301\u3064\u53d6\u5f15\u5148\u306e\u307f\u53d6\u5f97\u3057\u307e\u3059\u3002\n\n\u30ea\u30fc\u30c9\u7372\u5f97\u5143ID\u306f lead_sources \u30c6\u30fc\u30d6\u30eb\u306e\u4e3b\u30ad\u30fc\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\n\u6307\u5b9a\u4f8b\uff1a\n- 1 : HP\n- 2 : \u7d39\u4ecb",
                         "schema": {
-                            "type": "string"
+                            "type": "integer"
                         },
-                        "example": "1"
+                        "example": 1
                     },
                     {
                         "name": "page",
@@ -532,6 +532,133 @@
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/lead-sources": {
+            "get": {
+                "operationId": "lead-sources.index",
+                "summary": "Display a listing of the resource",
+                "tags": [
+                    "LeadSource"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `LeadSourceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/LeadSourceResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "lead-sources.store",
+                "summary": "Store a newly created resource in storage",
+                "tags": [
+                    "LeadSource"
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/lead-sources/{id}": {
+            "get": {
+                "operationId": "lead-sources.show",
+                "summary": "Display the specified resource",
+                "tags": [
+                    "LeadSource"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "lead-sources.update",
+                "summary": "Update the specified resource in storage",
+                "tags": [
+                    "LeadSource"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "lead-sources.destroy",
+                "summary": "Remove the specified resource from storage",
+                "tags": [
+                    "LeadSource"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -1419,7 +1546,16 @@
                             "null"
                         ],
                         "description": "\u53d6\u5f15\u5148\u306e\u914d\u9001\u60c5\u5831\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u914d\u9001\u60c5\u5831\u3092\u914d\u5217\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u8907\u6570\u306e\u914d\u9001\u5148\u3092\u767b\u9332\u3059\u308b\u3053\u3068\u3082\u3067\u304d\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u914d\u9001\u51481\uff1a\u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834\n- \u914d\u9001\u51482\uff1a\u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240",
-                        "example": "[\n            {\"name\":\"\u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834\", \"address\": \"\u5927\u962a\u5e9c\u5927\u962a\u5e02\u5317\u533a\u6885\u75301-1-1\"},\n            {\"name\":\"\u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240\", \"address\": \"\u6771\u4eac\u90fd\u5343\u4ee3\u7530\u533a\u4e38\u306e\u51851-2-3\"},\n          ]",
+                        "example": [
+                            {
+                                "name": "\u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834",
+                                "address": "\u5927\u962a\u5e9c\u5927\u962a\u5e02\u5317\u533a\u6885\u75301-1-1"
+                            },
+                            {
+                                "name": "\u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240",
+                                "address": "\u6771\u4eac\u90fd\u5343\u4ee3\u7530\u533a\u4e38\u306e\u51851-2-3"
+                            }
+                        ],
                         "items": {
                             "type": "object",
                             "properties": {
@@ -1782,10 +1918,12 @@
                         "description": "\u53d6\u5f15\u5148\u306e\u914d\u9001\u60c5\u5831\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u914d\u9001\u60c5\u5831\u3092\u914d\u5217\u3067\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u8907\u6570\u306e\u914d\u9001\u5148\u3092\u767b\u9332\u3059\u308b\u3053\u3068\u3082\u3067\u304d\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u914d\u9001\u51481\uff1a\u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834\n- \u914d\u9001\u51482\uff1a\u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240",
                         "example": [
                             {
-                                "name": "\u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834"
+                                "name": "\u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834",
+                                "address": "\u5927\u962a\u5e9c\u5927\u962a\u5e02\u5317\u533a\u6885\u75301-1-1"
                             },
                             {
-                                "name": "\u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240"
+                                "name": "\u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240",
+                                "address": "\u6771\u4eac\u90fd\u5343\u4ee3\u7530\u533a\u4e38\u306e\u51851-2-3"
                             }
                         ],
                         "items": {
@@ -1854,6 +1992,46 @@
                     "immediate"
                 ],
                 "title": "DueType"
+            },
+            "LeadSourceResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "\u30ea\u30fc\u30c9\u7372\u5f97\u5143ID \u30b7\u30b9\u30c6\u30e0\u5185\u3067\u30ea\u30fc\u30c9\u7372\u5f97\u5143\u3092\u4e00\u610f\u3067\u8b58\u5225\u3059\u308b\u756a\u53f7\u3067\u3059\u3002",
+                        "examples": [
+                            1
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "\u30ea\u30fc\u30c9\u7372\u5f97\u5143\u540d \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u30ea\u30fc\u30c9\u7372\u5f97\u5143\u540d\u3067\u3059\u3002",
+                        "examples": [
+                            "\u304a\u554f\u3044\u5408\u308f\u305b"
+                        ]
+                    },
+                    "sortOrder": {
+                        "type": "integer",
+                        "description": "\u8868\u793a\u9806 \u9078\u629e\u80a2\u306b\u304a\u3051\u308b\u8868\u793a\u9806\u5e8f\u3092\u6307\u5b9a\u3059\u308b\u6570\u5024\u3067\u3059\u3002\n\u6570\u5024\u304c\u5c0f\u3055\u3044\u307b\u3069\u512a\u5148\u3057\u3066\u8868\u793a\u3055\u308c\u307e\u3059\u3002",
+                        "examples": [
+                            1
+                        ]
+                    },
+                    "isActive": {
+                        "type": "boolean",
+                        "description": "\u6709\u52b9\u72b6\u614b \u9078\u629e\u80a2\u3068\u3057\u3066\u5229\u7528\u53ef\u80fd\u304b\u3069\u3046\u304b\u3092\u793a\u3057\u307e\u3059\u3002\ntrue\u306e\u5834\u5408\u306f\u6709\u52b9\u3001false\u306e\u5834\u5408\u306f\u7121\u52b9\u3068\u306a\u308a\u307e\u3059\u3002\n\u7121\u52b9\u306e\u5834\u5408\u306f\u9078\u629e\u80a2\u306b\u8868\u793a\u3055\u308c\u307e\u305b\u3093\u3002",
+                        "examples": [
+                            true
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "sortOrder",
+                    "isActive"
+                ],
+                "title": "LeadSourceResource"
             },
             "LoginRequest": {
                 "type": "object",
@@ -1962,9 +2140,16 @@
             "UserResource": {
                 "type": "object",
                 "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "\u30e6\u30fc\u30b6\u30fcID \u30b7\u30b9\u30c6\u30e0\u5185\u3067\u30e6\u30fc\u30b6\u30fc\u3092\u4e00\u610f\u306b\u8b58\u5225\u3059\u308b\u6570\u5024\u3067\u3059\u3002\n\u4ed6\u306e\u30c6\u30fc\u30d6\u30eb\u3068\u306e\u30ea\u30ec\u30fc\u30b7\u30e7\u30f3\u3084\u30e6\u30fc\u30b6\u30fc\u306e\u7279\u5b9a\u306b\u4f7f\u7528\u3057\u307e\u3059\u3002",
+                        "examples": [
+                            1
+                        ]
+                    },
                     "userCode": {
                         "type": "string",
-                        "description": "\u30e6\u30fc\u30b6\u30fc\u30b3\u30fc\u30c9 \u30b7\u30b9\u30c6\u30e0\u5185\u3067\u4e00\u610f\u3068\u306a\u308b\u8b58\u5225\u5b50\u3067\u3059\u3002\n\u5f62\u5f0f\u306f\u300cE + 3\u6841\u306e\u6570\u5b57\u300d\u3067\u3059\u3002",
+                        "description": "\u30e6\u30fc\u30b6\u30fc\u30b3\u30fc\u30c9 \u696d\u52d9\u4e0a\u306e\u30e6\u30fc\u30b6\u30fc\u7ba1\u7406\u306b\u4f7f\u7528\u3059\u308b\u4e00\u610f\u306e\u30b3\u30fc\u30c9\u3067\u3059\u3002\n\u753b\u9762\u8868\u793a\u3084\u30e6\u30fc\u30b6\u30fc\u306e\u691c\u7d22\u306b\u4f7f\u7528\u3057\u307e\u3059\u3002\n\u5f62\u5f0f\u306f\u300cE + 3\u6841\u306e\u6570\u5b57\u300d\u3067\u3059\u3002",
                         "examples": [
                             "E011"
                         ]
@@ -2063,6 +2248,7 @@
                     }
                 },
                 "required": [
+                    "id",
                     "userCode",
                     "name",
                     "nameKana",

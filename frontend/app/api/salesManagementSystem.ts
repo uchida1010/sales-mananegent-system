@@ -748,6 +748,24 @@ export interface CustomerUpdateRequest {
   deliveries?: CustomerUpdateRequestDeliveriesItem[] | null;
 }
 
+export interface LeadSourceResource {
+  /** リード獲得元ID システム内でリード獲得元を一意で識別する番号です。 */
+  id: number;
+  /** リード獲得元名 画面上に表示するリード獲得元名です。 */
+  name: string;
+  /**
+     * 表示順 選択肢における表示順序を指定する数値です。
+     * 数値が小さいほど優先して表示されます。
+     */
+  sortOrder: number;
+  /**
+     * 有効状態 選択肢として利用可能かどうかを示します。
+     * trueの場合は有効、falseの場合は無効となります。
+     * 無効の場合は選択肢に表示されません。
+     */
+  isActive: boolean;
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
@@ -804,7 +822,13 @@ export type UserResourceRolesItem = {
 
 export interface UserResource {
   /**
-     * ユーザーコード システム内で一意となる識別子です。
+     * ユーザーID システム内でユーザーを一意に識別する数値です。
+     * 他のテーブルとのリレーションやユーザーの特定に使用します。
+     */
+  id: number;
+  /**
+     * ユーザーコード 業務上のユーザー管理に使用する一意のコードです。
+     * 画面表示やユーザーの検索に使用します。
      * 形式は「E + 3桁の数字」です。
      */
   userCode: string;
@@ -1164,7 +1188,7 @@ telFax?: string;
  * - 1 : 山田太郎
  * - 2 : 田中花子
  */
-personInChargeId?: string;
+personInChargeId?: number;
 /**
  * リード獲得元IDで検索します。 完全一致検索を行います。
  * 入力したリード獲得元IDを持つ取引先のみ取得します。
@@ -1175,7 +1199,7 @@ personInChargeId?: string;
  * - 1 : HP
  * - 2 : 紹介
  */
-leadSourceId?: string;
+leadSourceId?: number;
 /**
  * ページ番号を指定します。 ページネーションされた一覧データの取得対象ページを指定します。
  * 指定しない場合は1ページ目を取得します。
@@ -1251,6 +1275,10 @@ export type CustomerIndex200 = {
   data: CustomerResource[];
   links: CustomerIndex200Links;
   meta: CustomerIndex200Meta;
+};
+
+export type LeadSourcesIndex200 = {
+  data: LeadSourceResource[];
 };
 
 export type Me200 = {
@@ -1509,6 +1537,66 @@ export const customerDestroy = (
       );
     }
 
+/**
+ * @summary Display a listing of the resource
+ */
+export const leadSourcesIndex = (
+
+ ) => {
+      return customInstance<LeadSourcesIndex200>(
+      {url: `/lead-sources`, method: 'GET'
+    },
+      );
+    }
+
+/**
+ * @summary Store a newly created resource in storage
+ */
+export const leadSourcesStore = (
+
+ ) => {
+      return customInstance<void>(
+      {url: `/lead-sources`, method: 'POST'
+    },
+      );
+    }
+
+/**
+ * @summary Display the specified resource
+ */
+export const leadSourcesShow = (
+    id: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/lead-sources/${id}`, method: 'GET'
+    },
+      );
+    }
+
+/**
+ * @summary Update the specified resource in storage
+ */
+export const leadSourcesUpdate = (
+    id: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/lead-sources/${id}`, method: 'PUT'
+    },
+      );
+    }
+
+/**
+ * @summary Remove the specified resource from storage
+ */
+export const leadSourcesDestroy = (
+    id: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/lead-sources/${id}`, method: 'DELETE'
+    },
+      );
+    }
+
 export const me = (
 
  ) => {
@@ -1612,6 +1700,11 @@ export type CustomerStoreResult = NonNullable<Awaited<ReturnType<typeof customer
 export type CustomerShowResult = NonNullable<Awaited<ReturnType<typeof customerShow>>>
 export type CustomerUpdateResult = NonNullable<Awaited<ReturnType<typeof customerUpdate>>>
 export type CustomerDestroyResult = NonNullable<Awaited<ReturnType<typeof customerDestroy>>>
+export type LeadSourcesIndexResult = NonNullable<Awaited<ReturnType<typeof leadSourcesIndex>>>
+export type LeadSourcesStoreResult = NonNullable<Awaited<ReturnType<typeof leadSourcesStore>>>
+export type LeadSourcesShowResult = NonNullable<Awaited<ReturnType<typeof leadSourcesShow>>>
+export type LeadSourcesUpdateResult = NonNullable<Awaited<ReturnType<typeof leadSourcesUpdate>>>
+export type LeadSourcesDestroyResult = NonNullable<Awaited<ReturnType<typeof leadSourcesDestroy>>>
 export type MeResult = NonNullable<Awaited<ReturnType<typeof me>>>
 export type RolesIndexResult = NonNullable<Awaited<ReturnType<typeof rolesIndex>>>
 export type UserSetupPasswordResult = NonNullable<Awaited<ReturnType<typeof userSetupPassword>>>
