@@ -545,7 +545,7 @@ class CustomerStoreRequest extends FormRequest
              *
              * @example [
              *             {"name":"田中金属株式会社 大阪工場", "address": "大阪府大阪市北区梅田1-1-1"},
-             *             {"name":"株式会社田中商事 東京営業所", "address": "東京都千代田区丸の内1-2-3"},
+             *             {"name":"株式会社田中商事 東京営業所", "address": "東京都千代田区丸の内1-2-3"}
              *           ]
              */
             'deliveries' => ['nullable', 'array'],

@@ -108,7 +108,7 @@ class CustomerIndexRequest extends FormRequest
              *
              * @example 1
              */
-            'personInChargeId' => ['sometimes', 'string'],
+            'personInChargeId' => ['sometimes', 'integer', 'exists:users,id'],
 
             /**
              * リード獲得元IDで検索します。
@@ -124,7 +124,7 @@ class CustomerIndexRequest extends FormRequest
              *
              * @example 1
              */
-            'leadSourceId' => ['sometimes', 'string'],
+            'leadSourceId' => ['sometimes', 'integer', 'exists:lead_sources,id'],
 
             /**
              * ページ番号を指定します。
