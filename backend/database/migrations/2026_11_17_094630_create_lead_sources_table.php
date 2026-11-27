@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->comment('リード獲得元名');
             $table->unsignedInteger('sort_order')->default(9999)->comment('表示順');
-            $table->boolean('is_active')->default(true)->comment('使用状況');
+            $table->boolean('is_active')->default(true)->comment('有効状態');
             $table->timestamps();
         });
     }
