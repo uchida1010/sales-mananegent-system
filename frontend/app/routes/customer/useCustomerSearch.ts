@@ -49,8 +49,8 @@ export const buildCustomerIndexParams = (params: CustomerSearchParams): Customer
   ...(params.address && { address: params.address }),
   ...(params.email && { email: params.email }),
   ...(params.teLFax && { teLFax: params.teLFax }),
-  ...(params.personInChargeId && { personInChargeId: params.personInChargeId }),
-  ...(params.leadSourceId && { leadSourceId: params.leadSourceId }),
+  ...(params.personInChargeId && { personInChargeId: Number(params.personInChargeId) }),
+  ...(params.leadSourceId && { leadSourceId: Number(params.leadSourceId) }),
   page: String(params.page),
 });
 
