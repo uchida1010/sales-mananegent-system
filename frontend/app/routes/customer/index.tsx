@@ -1,7 +1,8 @@
 import "../../app.css";
 import { DoubleNavbar } from "../../components/DoubleNavbar";
+import { Pagination } from "@mantine/core";
 import type { Route } from "./+types/index";
-import { customerIndex } from "~/api/salesManagementSystem";
+import { customerIndex, leadSourcesIndex, userIndex } from "~/api/salesManagementSystem";
 import { useNavigate, redirect } from "react-router";
 import {
   buildCustomerIndexParams,
@@ -23,8 +24,10 @@ export async function clientLoader({
   const searchParams = parseCustomerSearchParams(url.searchParams);
 
   try {
-    const [customersResponse] = await Promise.all([
+    const [customersResponse, usersResponse, leadSourcesResource] = await Promise.all([
       customerIndex(buildCustomerIndexParams(searchParams)),
+      userIndex(),
+      leadSourcesIndex(),
     ]);
 
     return {
@@ -33,6 +36,8 @@ export async function clientLoader({
       page: searchParams.page,
       totalPages: customersResponse.meta.last_page,
       customers: customersResponse.data,
+      users: usersResponse.data,
+      leadSources: leadSourcesResource.data,
     };
   } catch (error) {
     if (Axios.isAxiosError(error) && error.response?.status === 401) {
@@ -50,6 +55,7 @@ export default function CustomerIndex({
 }) {
   const {
     customers,
+    users,
     searchForm,
     setSearchForm,
     page,
@@ -57,6 +63,7 @@ export default function CustomerIndex({
     handleSearch,
     handlePageChange,
     clearSearch,
+    leadSources,
   } = useCustomerSearch(loaderData);
 
   const navigate = useNavigate();
@@ -97,6 +104,7 @@ export default function CustomerIndex({
             className="rounded-lg border border-gray-200 bg-white p-4 mt-2"
             onSubmit={(e) => {
               e.preventDefault();
+              handleSearch();
             }}
           >
             <div className="flex flex-wrap gap-4">
@@ -188,17 +196,22 @@ export default function CustomerIndex({
 
                 <select
                   id="person-in-charge-id"
-                  value=""
+                  value={searchForm.personInChargeId}
+                  onChange={(e) =>
+                    setSearchForm({
+                      ...searchForm,
+                      personInChargeId: e.target.value,
+                    })
+                  }
                   className="w-48 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm
          focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="">すべて</option>
-                  <option key="" value="">
-                    山田太郎
-                  </option>
-                  <option key="" value="">
-                    田中花子
-                  </option>
+                  {users.map((user) => (
+                    <option key={user.id} value={user.id}>
+                      {user.name}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div className="flex flex-col">
@@ -208,20 +221,22 @@ export default function CustomerIndex({
 
                 <select
                   id="lead-source-id"
-                  value=""
+                  value={searchForm.leadSourceId}
+                  onChange={(e) =>
+                    setSearchForm({
+                      ...searchForm,
+                      leadSourceId: e.target.value,
+                    })
+                  }
                   className="w-48 rounded-md border border-gray-300 bg-white px-3 py-1 text-sm
          focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="">すべて</option>
-                  <option key="" value="">
-                    HP
-                  </option>
-                  <option key="" value="">
-                    営業
-                  </option>
-                  <option key="" value="">
-                    紹介
-                  </option>
+                  {leadSources.map((leadSource) => (
+                    <option key={leadSource.id} value={leadSource.id}>
+                      {leadSource.name}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -237,6 +252,7 @@ export default function CustomerIndex({
                 type="button"
                 className="rounded-sm border border-gray-300 px-5 py-1 text-sm text-gray-700 ml-2
          hover:bg-gray-100 transition"
+                onClick={clearSearch}
               >
                 <div className="text-sm">クリア</div>
               </button>
@@ -259,19 +275,39 @@ export default function CustomerIndex({
                 </thead>
 
                 <tbody className="divide-x divide-gray-200">
-                  <tr className="hover:bg-gray-50 divide-x divide-gray-200">
-                    <td className="px-4 py-3 text-left">1</td>
-                    <td className="px-4 py-3">ABC株式会社</td>
-                    <td className="px-4 py-3">大阪府大阪市</td>
-                    <td className="px-4 py-3">山田太郎</td>
-                    <td className="px-4 py-3">HP</td>
-                    <td className="px-4 py-3">0</td>
-                    <td className="px-4 py-3">1</td>
-                  </tr>
+                  {customers.map((customer) => (
+                    <tr key={customer.id} className="hover:bg-gray-50 divide-x divide-gray-200">
+                      <td className="px-4 py-3 text-left">{customer.id}</td>
+                      <td className="px-4 py-3">{customer.name}</td>
+                      <td className="px-4 py-3">{customer.address}</td>
+                      <td className="px-4 py-3">{customer.person_in_charge?.name}</td>
+                      <td className="px-4 py-3">{customer.lead_source?.name}</td>
+                      <td className="px-4 py-3">0</td>
+                      <td className="px-4 py-3">0</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-            <div className="mt-auto flex flex-col items-center gap-3 border-t border-gray-100 bg-white px-4 py-5"></div>
+            <div className="mt-auto flex flex-col items-center gap-3 border-t border-gray-100 bg-white px-4 py-5">
+              <Pagination
+                total={totalPages}
+                value={page}
+                onChange={handlePageChange}
+                siblings={1}
+                boundaries={1}
+                withEdges
+              />
+
+              <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-gray-600 shadow-sm">
+                <span className="font-medium text-gray-800">{page}</span>
+                <span>ページ目</span>
+                <span className="text-gray-300">/</span>
+                <span>全</span>
+                <span className="font-medium text-gray-800">{totalPages}</span>
+                <span>ページ</span>
+              </div>
+            </div>
           </div>
         </main>
       </div>

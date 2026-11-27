@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { type CustomerIndexParams, type CustomerResource } from "~/api/salesManagementSystem";
+import {
+  type CustomerIndexParams,
+  type CustomerResource,
+  type UserResource,
+  type LeadSourceResource,
+} from "~/api/salesManagementSystem";
 
 export type CustomerSearchForm = {
   keyword: string;
@@ -9,8 +14,8 @@ export type CustomerSearchForm = {
   address: string;
   email: string;
   teLFax: string;
-  personInCharge: string;
-  leadSource: string;
+  personInChargeId: string;
+  leadSourceId: string;
 };
 
 export type CustomerSearchParams = CustomerSearchForm & {
@@ -23,8 +28,8 @@ export const parseCustomerSearchParams = (searchParams: URLSearchParams): Custom
   address: searchParams.get("address") || "",
   email: searchParams.get("email") || "",
   teLFax: searchParams.get("teLFax") || "",
-  personInCharge: searchParams.get("personInCharge") || "",
-  leadSource: searchParams.get("leadSource") || "",
+  personInChargeId: searchParams.get("personInChargeId") || "",
+  leadSourceId: searchParams.get("leadSourceId") || "",
   page: Number(searchParams.get("page") || "1"),
 });
 
@@ -34,8 +39,8 @@ export const toSearchForm = (params: CustomerSearchParams): CustomerSearchForm =
   address: params.address,
   email: params.email,
   teLFax: params.teLFax,
-  personInCharge: params.personInCharge,
-  leadSource: params.leadSource,
+  personInChargeId: params.personInChargeId,
+  leadSourceId: params.leadSourceId,
 });
 
 export const buildCustomerIndexParams = (params: CustomerSearchParams): CustomerIndexParams => ({
@@ -44,8 +49,8 @@ export const buildCustomerIndexParams = (params: CustomerSearchParams): Customer
   ...(params.address && { address: params.address }),
   ...(params.email && { email: params.email }),
   ...(params.teLFax && { teLFax: params.teLFax }),
-  ...(params.personInCharge && { roleId: params.personInCharge }),
-  ...(params.leadSource && { roleId: params.leadSource }),
+  ...(params.personInChargeId && { personInChargeId: params.personInChargeId }),
+  ...(params.leadSourceId && { leadSourceId: params.leadSourceId }),
   page: String(params.page),
 });
 
@@ -55,13 +60,15 @@ export const buildSearchParams = (searchForm: CustomerSearchForm, page: number) 
   ...(searchForm.address && { address: searchForm.address }),
   ...(searchForm.email && { email: searchForm.email }),
   ...(searchForm.teLFax && { teLFax: searchForm.teLFax }),
-  ...(searchForm.personInCharge && { personInCharge: searchForm.personInCharge }),
-  ...(searchForm.leadSource && { leadSource: searchForm.leadSource }),
+  ...(searchForm.personInChargeId && { personInChargeId: searchForm.personInChargeId }),
+  ...(searchForm.leadSourceId && { leadSourceId: searchForm.leadSourceId }),
   page: String(page),
 });
 
 export type CustomerSearchData = {
   customers: CustomerResource[];
+  users: UserResource[];
+  leadSources: LeadSourceResource[];
   page: number;
   totalPages: number;
   searchForm: CustomerSearchForm;
@@ -69,6 +76,8 @@ export type CustomerSearchData = {
 
 export const useCustomerSearch = ({
   customers,
+  users,
+  leadSources,
   page,
   totalPages,
   searchForm: initialForm,
@@ -90,6 +99,8 @@ export const useCustomerSearch = ({
 
   return {
     customers,
+    users,
+    leadSources,
     searchForm,
     setSearchForm,
     page,
