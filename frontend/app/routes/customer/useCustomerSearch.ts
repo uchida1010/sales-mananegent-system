@@ -83,14 +83,14 @@ export const useCustomerSearch = ({
   searchForm: initialForm,
 }: CustomerSearchData) => {
   const [searchForm, setSearchForm] = useState<CustomerSearchForm>(initialForm);
-  const [, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const handleSearch = () => {
     setSearchParams(buildSearchParams(searchForm, 1));
   };
 
   const handlePageChange = (newPage: number) => {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(searchParams);
 
     params.set("page", String(newPage));
 
