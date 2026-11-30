@@ -123,7 +123,7 @@ describe("useUserSearch", () => {
   });
 
   it("現在の検索条件を維持してページを変更する", () => {
-    const { result } = renderUserSearch();
+    const { result } = renderUserSearch("/user?keyword=%E5%B1%B1%E7%94%B0&userCode=10&email=taro%40example.com&roleId=3&activeOnly=1");
 
     act(() => {
       result.current.userSearch.handlePageChange(4);
