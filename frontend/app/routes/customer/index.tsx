@@ -155,7 +155,7 @@ export default function CustomerIndex({
                 </label>
                 <input
                   id="email"
-                  type="email"
+                  type="search"
                   placeholder="example@company.com"
                   value={searchForm.email}
                   onChange={(e) =>
@@ -177,11 +177,11 @@ export default function CustomerIndex({
                   id="telFax"
                   type="text"
                   placeholder="123-456-789"
-                  value={searchForm.teLFax}
+                  value={searchForm.telFax}
                   onChange={(e) =>
                     setSearchForm({
                       ...searchForm,
-                      teLFax: e.target.value,
+                      telFax: e.target.value,
                     })
                   }
                   className="w-48 rounded-md border border-gray-300 px-3 py-1 text-sm
