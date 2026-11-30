@@ -77,10 +77,22 @@ export const useUserSearch = ({
   };
 
   const handlePageChange = (newPage: number) => {
-    setSearchParams(buildSearchParams(searchForm, newPage));
+    const params = new URLSearchParams();
+
+    params.set("page", String(newPage));
+
+    setSearchParams(params);
   };
 
   const clearSearch = () => {
+    setSearchForm({
+      keyword: "",
+      userCode: "",
+      email: "",
+      roleId: "",
+      activeOnly: false,
+    });
+
     setSearchParams({});
   };
 

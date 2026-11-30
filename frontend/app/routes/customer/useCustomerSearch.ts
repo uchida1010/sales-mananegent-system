@@ -13,7 +13,7 @@ export type CustomerSearchForm = {
   id: string;
   address: string;
   email: string;
-  teLFax: string;
+  telFax: string;
   personInChargeId: string;
   leadSourceId: string;
 };
@@ -27,7 +27,7 @@ export const parseCustomerSearchParams = (searchParams: URLSearchParams): Custom
   id: searchParams.get("id") || "",
   address: searchParams.get("address") || "",
   email: searchParams.get("email") || "",
-  teLFax: searchParams.get("teLFax") || "",
+  telFax: searchParams.get("telFax") || "",
   personInChargeId: searchParams.get("personInChargeId") || "",
   leadSourceId: searchParams.get("leadSourceId") || "",
   page: Number(searchParams.get("page") || "1"),
@@ -38,7 +38,7 @@ export const toSearchForm = (params: CustomerSearchParams): CustomerSearchForm =
   id: params.id,
   address: params.address,
   email: params.email,
-  teLFax: params.teLFax,
+  telFax: params.telFax,
   personInChargeId: params.personInChargeId,
   leadSourceId: params.leadSourceId,
 });
@@ -48,7 +48,7 @@ export const buildCustomerIndexParams = (params: CustomerSearchParams): Customer
   ...(params.id && { id: Number(params.id) }),
   ...(params.address && { address: params.address }),
   ...(params.email && { email: params.email }),
-  ...(params.teLFax && { teLFax: params.teLFax }),
+  ...(params.telFax && { telFax: params.telFax }),
   ...(params.personInChargeId && { personInChargeId: Number(params.personInChargeId) }),
   ...(params.leadSourceId && { leadSourceId: Number(params.leadSourceId) }),
   page: String(params.page),
@@ -59,7 +59,7 @@ export const buildSearchParams = (searchForm: CustomerSearchForm, page: number) 
   ...(searchForm.id && { id: searchForm.id }),
   ...(searchForm.address && { address: searchForm.address }),
   ...(searchForm.email && { email: searchForm.email }),
-  ...(searchForm.teLFax && { teLFax: searchForm.teLFax }),
+  ...(searchForm.telFax && { telFax: searchForm.telFax }),
   ...(searchForm.personInChargeId && { personInChargeId: searchForm.personInChargeId }),
   ...(searchForm.leadSourceId && { leadSourceId: searchForm.leadSourceId }),
   page: String(page),
@@ -90,10 +90,24 @@ export const useCustomerSearch = ({
   };
 
   const handlePageChange = (newPage: number) => {
-    setSearchParams(buildSearchParams(searchForm, newPage));
+    const params = new URLSearchParams();
+
+    params.set("page", String(newPage));
+
+    setSearchParams(params);
   };
 
   const clearSearch = () => {
+    setSearchForm({
+      keyword: "",
+      id: "",
+      address: "",
+      email: "",
+      telFax: "",
+      personInChargeId: "",
+      leadSourceId: "",
+    });
+
     setSearchParams({});
   };
 
