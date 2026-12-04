@@ -76,6 +76,7 @@ export default function CustomerIndex({
           <h1 className="font-bold"> 取引先一覧</h1>
           <div className="flex gap-4 mt-2">
             <button
+              onClick={() => navigate("/customer/create")}
               className="bg-blue-500 text-white px-3 py-1 rounded-sm
                     hover:bg-blue-600 active:bg-blue-700 transition-colors"
             >

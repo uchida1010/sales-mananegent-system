@@ -20,13 +20,13 @@ return new class extends Migration
             $table->string('tel', 20)->nullable()->comment('電話番号');
             $table->string('fax', 20)->nullable()->comment('FAX番号');
 
-            $table->string('payment_type')->default('closing')->comment('支払条件 請求区分');
+            $table->string('payment_type')->nullable()->comment('支払条件 請求区分');
             $table->string('payment_closing_day')->nullable()->comment('支払条件 締日');
             $table->string('payment_month')->nullable()->comment('支払条件 支払月');
             $table->string('payment_day')->nullable()->comment('支払条件 支払日');
             $table->string('payment_due_type')->nullable()->comment('支払条件 期限');
 
-            $table->string('billing_type')->default('per_invoice')->comment('請求条件 請求区分');
+            $table->string('billing_type')->nullable()->comment('請求条件 請求区分');
             $table->string('billing_closing_day')->nullable()->comment('請求条件 締日');
             $table->string('billing_payment_month')->nullable()->comment('請求条件 請求月');
             $table->string('billing_payment_day')->nullable()->comment('請求条件 請求日');

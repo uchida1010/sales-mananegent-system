@@ -14,6 +14,35 @@ class Customer extends Model
     use HasFactory;
 
     /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+        'name_kana',
+        'short_name',
+        'address',
+        'tel',
+        'fax',
+        'payment_type',
+        'payment_closing_day',
+        'payment_month',
+        'payment_day',
+        'payment_due_type',
+        'fax',
+        'billing_type',
+        'billing_closing_day',
+        'billing_payment_month',
+        'billing_payment_day',
+        'billing_due_type',
+        'person_in_charge_id',
+        'lead_source_id',
+        'is_active',
+        'remarks',
+    ];
+
+    /**
      * @return BelongsTo<User, $this>
      */
     public function personInCharge(): BelongsTo

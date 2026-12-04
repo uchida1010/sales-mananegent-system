@@ -7,9 +7,17 @@ use App\Http\Requests\CustomerStoreRequest;
 use App\Http\Requests\CustomerUpdateRequest;
 use App\Http\Resources\CustomerResource;
 use App\Models\Customer;
+use App\Services\CustomerService;
 
 class CustomerController extends Controller
 {
+    private CustomerService $service;
+
+    public function __construct(CustomerService $service)
+    {
+        $this->service = $service;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -79,7 +87,11 @@ class CustomerController extends Controller
      */
     public function store(CustomerStoreRequest $request)
     {
-        //
+        $customer = $this->service->create($request->validated());
+
+        return (new CustomerResource($customer))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
