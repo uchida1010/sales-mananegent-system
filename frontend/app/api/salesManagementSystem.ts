@@ -1277,6 +1277,10 @@ export type CustomerIndex200 = {
   meta: CustomerIndex200Meta;
 };
 
+export type CustomerStore201 = {
+  data: CustomerResource;
+};
+
 export type LeadSourcesIndex200 = {
   data: LeadSourceResource[];
 };
@@ -1490,7 +1494,7 @@ export const customerIndex = (
 export const customerStore = (
     customerStoreRequest: CustomerStoreRequest,
  ) => {
-      return customInstance<void>(
+      return customInstance<CustomerStore201>(
       {url: `/customer`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: customerStoreRequest
