@@ -400,10 +400,10 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             <select
               id="billing_type"
               name="billing_type"
-              value={storeForm.payment_type ?? ""}
+              value={storeForm.billing_type ?? ""}
               onChange={(e) =>
                 handleChange(
-                  "payment_type",
+                  "billing_type",
                   e.target.value === "" ? null : (e.target.value as TermsType),
                 )
               }
@@ -417,7 +417,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               ))}
             </select>
           </div>
-          {storeForm.payment_type === "closing" && (
+          {storeForm.billing_type === "closing" && (
             <>
               <div className="flex flex-col">
                 <label htmlFor="billing_closing_day" className="mb-1 text-xs text-gray-600">
@@ -480,7 +480,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               </div>
             </>
           )}
-          {storeForm.payment_type === "each_time" && (
+          {storeForm.billing_type === "each_time" && (
             <div className="flex flex-col">
               <label htmlFor="billing_due_type" className="mb-1 text-xs text-gray-600">
                 期限
