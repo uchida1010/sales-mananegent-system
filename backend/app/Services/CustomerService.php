@@ -29,7 +29,7 @@ class CustomerService
      *     billing_payment_month?: string|null,
      *     billing_payment_day?: string|null,
      *     billing_due_type?: string|null,
-     *     is_active?: bool,
+     *     is_active?: bool|null,
      *     remarks?: string|null,
      *     contacts?: array<int, array{
      *         name: string,
@@ -62,7 +62,7 @@ class CustomerService
             'fax' => $data['fax'] ?? null,
             'person_in_charge_id' => $data['person_in_charge_id'] ?? null,
             'lead_source_id' => $data['lead_source_id'],
-            'is_active' => $data['is_active'] ?? null,
+            'is_active' => $data['is_active'] ?? true,
             'remarks' => $data['remarks'] ?? null,
             'payment_type' => $data['payment_type'] ?? null,
             'payment_closing_day' => $data['payment_closing_day'] ?? null,
