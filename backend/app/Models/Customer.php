@@ -30,7 +30,6 @@ class Customer extends Model
         'payment_month',
         'payment_day',
         'payment_due_type',
-        'fax',
         'billing_type',
         'billing_closing_day',
         'billing_payment_month',
