@@ -51,6 +51,7 @@ export default function CustomerCreate({
     handleRemoveContact,
     handleAddDelivery,
     handleRemoveDelivery,
+    isSubmitting,
   } = useCustomerCreate();
 
   return (
@@ -102,12 +103,13 @@ export default function CustomerCreate({
 
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-fit rounded-md bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white
                          shadow-sm transition
                          hover:bg-blue-700 hover:shadow-md
                          active:bg-blue-800 active:shadow-sm"
               >
-                登録
+                {isSubmitting ? "登録中..." : "登録"}
               </button>
             </form>
           </div>

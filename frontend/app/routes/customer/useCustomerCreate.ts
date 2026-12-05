@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import { customerStore, type CustomerStoreRequest } from "~/api/salesManagementSystem";
 import { useNavigate } from "react-router";
@@ -68,6 +68,8 @@ export const useCustomerCreate = () => {
     contacts: [],
     deliveries: [],
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   const handleAddContact = () => {
     setStoreForm((prev) => ({
@@ -188,6 +190,14 @@ export const useCustomerCreate = () => {
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
+    if (isSubmittingRef.current) {
+      return;
+    }
+
+    isSubmittingRef.current = true;
+
+    setIsSubmitting(true);
+
     setError("");
     setErrors({});
 
@@ -196,6 +206,9 @@ export const useCustomerCreate = () => {
 
       navigate("/customer");
     } catch (err) {
+      setIsSubmitting(false);
+      isSubmittingRef.current = false;
+
       if (Axios.isAxiosError(err) && err.response?.status === 401) {
         return;
       }
@@ -209,7 +222,6 @@ export const useCustomerCreate = () => {
     }
   };
 
-  console.log("連絡先の件数:", storeForm.contacts?.length);
   return {
     storeForm,
     handleChange,
@@ -222,5 +234,6 @@ export const useCustomerCreate = () => {
     handleRemoveContact,
     handleAddDelivery,
     handleRemoveDelivery,
+    isSubmitting,
   };
 };
