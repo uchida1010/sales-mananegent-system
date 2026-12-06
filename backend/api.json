@@ -469,7 +469,22 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": ""
+                        "description": "`CustomerResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CustomerResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
@@ -1173,6 +1188,172 @@
                 ],
                 "title": "ClosingDay"
             },
+            "CustomerContactResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005ID \u30b7\u30b9\u30c6\u30e0\u5185\u3067\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u3092\u4e00\u610f\u3067\u8b58\u5225\u3059\u308b\u756a\u53f7\u3067\u3059\u3002",
+                        "examples": [
+                            1
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "\u53d6\u5f15\u5148\u306e\u62c5\u5f53\u8005\u540d \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u306e\u62c5\u5f53\u8005\u3067\u3059\u3002",
+                        "examples": [
+                            "\u7530\u4e2d\u592a\u90ce"
+                        ]
+                    },
+                    "tel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u96fb\u8a71\u756a\u53f7(\u4ee3\u8868) \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u96fb\u8a71\u756a\u53f7(\u4ee3\u8868)\u3067\u3059\u3002",
+                        "examples": [
+                            "06-999-9999"
+                        ]
+                    },
+                    "mobile": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u643a\u5e2f\u756a\u53f7 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u643a\u5e2f\u756a\u53f7\u3067\u3059\u3002",
+                        "examples": [
+                            "090-1234-5678"
+                        ]
+                    },
+                    "email": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3067\u3059\u3002",
+                        "examples": [
+                            "tanaka@example.com"
+                        ]
+                    },
+                    "role": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u5f79\u5272 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u5f79\u5272\u3067\u3059\u3002",
+                        "examples": [
+                            "\u30e1\u30a4\u30f3\u62c5\u5f53\u8005"
+                        ]
+                    },
+                    "position": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u5f79\u8077 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u5f79\u8077\u3067\u3059\u3002",
+                        "examples": [
+                            "\u55b6\u696d\u90e8\u9577"
+                        ]
+                    },
+                    "is_active": {
+                        "type": "integer",
+                        "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u6709\u52b9\u72b6\u614b \u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u6709\u52b9\u72b6\u614b\u3067\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- true(\u6709\u52b9)\n- false(\u7121\u52b9)",
+                        "examples": [
+                            true
+                        ]
+                    },
+                    "remarks": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u5099\u8003 \u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306b\u95a2\u3059\u308b\u88dc\u8db3\u60c5\u5831\u3084\u6ce8\u610f\u4e8b\u9805\u3067\u3059\u3002",
+                        "examples": [
+                            "\u95a2\u6771\u30a8\u30ea\u30a2\u3092\u62c5\u5f53\u3057\u3066\u3044\u308b\u3002"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "tel",
+                    "mobile",
+                    "email",
+                    "role",
+                    "position",
+                    "is_active",
+                    "remarks"
+                ],
+                "title": "CustomerContactResource"
+            },
+            "CustomerDeliveryAddressResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "\u914d\u9001\u60c5\u5831ID \u30b7\u30b9\u30c6\u30e0\u5185\u3067\u914d\u9001\u60c5\u5831\u3092\u4e00\u610f\u3067\u8b58\u5225\u3059\u308b\u756a\u53f7\u3067\u3059\u3002",
+                        "examples": [
+                            1
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d\u3067\u3059\u3002",
+                        "examples": [
+                            "\u7530\u4e2d\u592a\u90ce"
+                        ]
+                    },
+                    "contact_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u62c5\u5f53\u8005\u540d \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u62c5\u5f53\u8005\u540d\u3067\u3059\u3002",
+                        "examples": [
+                            "06-999-9999"
+                        ]
+                    },
+                    "address": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u4f4f\u6240 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u4f4f\u6240\u3067\u3059\u3002",
+                        "examples": [
+                            "090-1234-5678"
+                        ]
+                    },
+                    "tel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u96fb\u8a71\u756a\u53f7 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u96fb\u8a71\u756a\u53f7\u3067\u3059\u3002",
+                        "examples": [
+                            "tanaka@example.com"
+                        ]
+                    },
+                    "remarks": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u5099\u8003 \u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306b\u95a2\u3059\u308b\u88dc\u8db3\u60c5\u5831\u3084\u6ce8\u610f\u4e8b\u9805\u3067\u3059\u3002",
+                        "examples": [
+                            "\u5165\u5eab\u53ef\u80fd\u6642\u9593\uff1a13\u6642\u304b\u308915\u6642"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "contact_name",
+                    "address",
+                    "tel",
+                    "remarks"
+                ],
+                "title": "CustomerDeliveryAddressResource"
+            },
             "CustomerResource": {
                 "type": "object",
                 "properties": {
@@ -1190,6 +1371,26 @@
                             "ABC\u682a\u5f0f\u4f1a\u793e"
                         ]
                     },
+                    "name_kana": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u540d(\u3088\u307f\u304c\u306a) \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u540d(\u3088\u307f\u304c\u306a)\u3067\u3059\u3002\n\u691c\u7d22\u306a\u3069\u3092\u3059\u308b\u969b\u306b\u4f7f\u7528\u3057\u307e\u3059\u3002",
+                        "examples": [
+                            "\u3048\u30fc\u3073\u30fc\u3057\u304b\u3076\u3057\u304d\u304b\u3044\u3057\u3083"
+                        ]
+                    },
+                    "short_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u53d6\u5f15\u5148\u540d(\u7565\u79f0) \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u540d(\u7565\u79f0)\u3067\u3059\u3002\n\u691c\u7d22\u306a\u3069\u3092\u3059\u308b\u969b\u306b\u4f7f\u7528\u3057\u307e\u3059\u3002",
+                        "examples": [
+                            "\u3048\u3074\u3057"
+                        ]
+                    },
                     "address": {
                         "type": [
                             "string",
@@ -1198,6 +1399,26 @@
                         "description": "\u4f4f\u6240 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u306e\u4f4f\u6240\u3067\u3059\u3002",
                         "examples": [
                             "\u5927\u962a\u5e9c\u5927\u962a\u5e02"
+                        ]
+                    },
+                    "tel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u96fb\u8a71\u756a\u53f7(\u4ee3\u8868) \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u306e\u96fb\u8a71\u756a\u53f7(\u4ee3\u8868)\u3067\u3059\u3002",
+                        "examples": [
+                            "06-999-9999"
+                        ]
+                    },
+                    "fax": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "FAX\u756a\u53f7 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u306eFAX\u756a\u53f7\u3067\u3059\u3002",
+                        "examples": [
+                            "06-999-9999"
                         ]
                     },
                     "person_in_charge": {
@@ -1230,7 +1451,7 @@
                             "object",
                             "null"
                         ],
-                        "description": "\u30ea\u30fc\u30c9\u7372\u5f97\u5143 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u30ea\u30fc\u30c9\u7372\u5f97\u5143\n\u53d6\u5f15\u5148\u306b\u306a\u3063\u305f\u7d4c\u8def\u3084\u304d\u3063\u304b\u3051\u3092\u7ba1\u7406\u3057\u307e\u3059\u3002\n\n\u5024\u306e\u4f8b\uff1a\n- HP\n- \u55b6\u696d\n- \u7d39\u4ecb",
+                        "description": "\u30ea\u30fc\u30c9\u7372\u5f97\u5143 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u30ea\u30fc\u30c9\u7372\u5f97\u5143\u3067\u3059\u3002\n\u53d6\u5f15\u5148\u306b\u306a\u3063\u305f\u7d4c\u8def\u3084\u304d\u3063\u304b\u3051\u3092\u7ba1\u7406\u3057\u307e\u3059\u3002\n\n\u5024\u306e\u4f8b\uff1a\n- HP\n- \u55b6\u696d\n- \u7d39\u4ecb",
                         "examples": [
                             {
                                 "id": 1,
@@ -1249,12 +1470,197 @@
                             "id",
                             "name"
                         ]
+                    },
+                    "is_active": {
+                        "type": "integer",
+                        "description": "\u6709\u52b9\u72b6\u614b \u53d6\u5f15\u5148\u306e\u6709\u52b9\u72b6\u614b\u3092\u8868\u3057\u3066\u3044\u307e\u3059\u3002\n\n\u5024\u306e\u610f\u5473\uff1a\n- true(\u6709\u52b9)\n- false(\u7121\u52b9)",
+                        "examples": [
+                            true
+                        ]
+                    },
+                    "remarks": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "\u5099\u8003 \u53d6\u5f15\u5148\u306b\u95a2\u3059\u308b\u88dc\u8db3\u60c5\u5831\u3084\u6ce8\u610f\u4e8b\u9805\u3092\u8868\u793a\u3057\u307e\u3059\u3002",
+                        "examples": [
+                            "\u6bce\u6708\u306e\u6708\u672b\u306b\u53d7\u9818\u66f8\u3092\u9001\u4ed8\u3059\u308b\u3002"
+                        ]
+                    },
+                    "payment_type": {
+                        "anyOf": [
+                            {
+                                "description": "\u652f\u6255\u533a\u5206 \u53d6\u5f15\u5148\u306e\u652f\u6255\u65b9\u6cd5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- closing\uff08\u7de0\u3081\u8acb\u6c42\uff09\n- each_time\uff08\u90fd\u5ea6\u8acb\u6c42\uff09",
+                                "examples": [
+                                    "closing"
+                                ],
+                                "$ref": "#/components/schemas/TermsType"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "payment_closing_day": {
+                        "anyOf": [
+                            {
+                                "description": "\u652f\u6255\u7de0\u65e5 \u53d6\u5f15\u5148\u306e\u652f\u6255\u7de0\u65e5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- 10\uff0810\u65e5\u7de0\u3081\uff09\n- 15\uff0815\u65e5\u7de0\u3081\uff09\n- 20\uff0820\u65e5\u7de0\u3081\uff09\n- 25\uff0825\u65e5\u7de0\u3081\uff09\n- end_of_month\uff08\u6708\u672b\u7de0\u3081\uff09",
+                                "examples": [
+                                    "end_of_month"
+                                ],
+                                "$ref": "#/components/schemas/ClosingDay"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "payment_month": {
+                        "anyOf": [
+                            {
+                                "description": "\u652f\u6255\u6708 \u53d6\u5f15\u5148\u306e\u652f\u6255\u6708\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- next_month\uff08\u7fcc\u6708\uff09\n- month_after_next\uff08\u7fcc\u3005\u6708\uff09",
+                                "examples": [
+                                    "next_month"
+                                ],
+                                "$ref": "#/components/schemas/PaymentMonth"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "payment_day": {
+                        "anyOf": [
+                            {
+                                "description": "\u652f\u6255\u65e5 \u53d6\u5f15\u5148\u306e\u652f\u6255\u65e5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- 5\uff085\u65e5\u6255\u3044\uff09\n- 10\uff0810\u65e5\u6255\u3044\uff09\n- 15\uff0815\u65e5\u6255\u3044\uff09\n- 20\uff0820\u65e5\u6255\u3044\uff09\n- 25\uff0825\u65e5\u6255\u3044\uff09\n- end_of_month\uff08\u6708\u672b\u6255\u3044\uff09",
+                                "examples": [
+                                    "end_of_month"
+                                ],
+                                "$ref": "#/components/schemas/PaymentDay"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "payment_due_type": {
+                        "anyOf": [
+                            {
+                                "description": "\u652f\u6255\u671f\u65e5 \u53d6\u5f15\u5148\u306e\u652f\u6255\u671f\u65e5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- advance\uff08\u524d\u91d1\uff09\n- three_business_days\uff083\u55b6\u696d\u65e5\uff09\n- seven_business_days\uff087\u55b6\u696d\u65e5\uff09\n- immediate\uff08\u90fd\u5ea6\uff0f\u5373\u6642\uff09",
+                                "examples": [
+                                    "seven_business_days"
+                                ],
+                                "$ref": "#/components/schemas/DueType"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "billing_type": {
+                        "anyOf": [
+                            {
+                                "description": "\u8acb\u6c42\u533a\u5206 \u53d6\u5f15\u5148\u306e\u8acb\u6c42\u533a\u5206\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- closing\uff08\u7de0\u3081\u8acb\u6c42\uff09\n- each_time\uff08\u90fd\u5ea6\u8acb\u6c42\uff09",
+                                "examples": [
+                                    "closing"
+                                ],
+                                "$ref": "#/components/schemas/TermsType"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "billing_closing_day": {
+                        "anyOf": [
+                            {
+                                "description": "\u8acb\u6c42\u7de0\u65e5 \u53d6\u5f15\u5148\u306e\u8acb\u6c42\u7de0\u65e5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- 10\uff0810\u65e5\u7de0\u3081\uff09\n- 15\uff0815\u65e5\u7de0\u3081\uff09\n- 20\uff0820\u65e5\u7de0\u3081\uff09\n- 25\uff0825\u65e5\u7de0\u3081\uff09\n- end_of_month\uff08\u6708\u672b\u7de0\u3081\uff09",
+                                "examples": [
+                                    "end_of_month"
+                                ],
+                                "$ref": "#/components/schemas/ClosingDay"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "billing_payment_month": {
+                        "anyOf": [
+                            {
+                                "description": "\u8acb\u6c42\u306b\u5bfe\u3059\u308b\u652f\u6255\u6708 \u53d6\u5f15\u5148\u306e\u8acb\u6c42\u306b\u5bfe\u3059\u308b\u652f\u6255\u6708\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- next_month\uff08\u7fcc\u6708\uff09\n- month_after_next\uff08\u7fcc\u3005\u6708\uff09",
+                                "examples": [
+                                    "next_month"
+                                ],
+                                "$ref": "#/components/schemas/PaymentMonth"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "billing_payment_day": {
+                        "anyOf": [
+                            {
+                                "description": "\u8acb\u6c42\u306b\u5bfe\u3059\u308b\u652f\u6255\u65e5 \u53d6\u5f15\u5148\u306e\u8acb\u6c42\u306b\u5bfe\u3059\u308b\u652f\u6255\u65e5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- 5\uff085\u65e5\u6255\u3044\uff09\n- 10\uff0810\u65e5\u6255\u3044\uff09\n- 15\uff0815\u65e5\u6255\u3044\uff09\n- 20\uff0820\u65e5\u6255\u3044\uff09\n- 25\uff0825\u65e5\u6255\u3044\uff09\n- end_of_month\uff08\u6708\u672b\u6255\u3044\uff09",
+                                "examples": [
+                                    "end_of_month"
+                                ],
+                                "$ref": "#/components/schemas/PaymentDay"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "billing_due_type": {
+                        "anyOf": [
+                            {
+                                "description": "\u8acb\u6c42\u306b\u5bfe\u3059\u308b\u652f\u6255\u671f\u65e5 \u53d6\u5f15\u5148\u306e\u8acb\u6c42\u306b\u5bfe\u3059\u308b\u652f\u6255\u671f\u65e5\u3092\u8868\u793a\u3057\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5024\u4f8b\uff1a\n- advance\uff08\u524d\u91d1\uff09\n- three_business_days\uff083\u55b6\u696d\u65e5\uff09\n- seven_business_days\uff087\u55b6\u696d\u65e5\uff09\n- immediate\uff08\u90fd\u5ea6\uff0f\u5373\u6642\uff09",
+                                "examples": [
+                                    "seven_business_days"
+                                ],
+                                "$ref": "#/components/schemas/DueType"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "contacts": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CustomerContactResource"
+                        }
+                    },
+                    "deliveries": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CustomerDeliveryAddressResource"
+                        }
                     }
                 },
                 "required": [
                     "id",
                     "name",
-                    "address"
+                    "name_kana",
+                    "short_name",
+                    "address",
+                    "tel",
+                    "fax",
+                    "is_active",
+                    "remarks",
+                    "payment_type",
+                    "payment_closing_day",
+                    "payment_month",
+                    "payment_day",
+                    "payment_due_type",
+                    "billing_type",
+                    "billing_closing_day",
+                    "billing_payment_month",
+                    "billing_payment_day",
+                    "billing_due_type"
                 ],
                 "title": "CustomerResource"
             },
@@ -1345,7 +1751,7 @@
                     "payment_type": {
                         "anyOf": [
                             {
-                                "description": "\u652f\u6255\u65b9\u6cd5\u306e\u7a2e\u985e\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306e\u652f\u6255\u65b9\u6cd5\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- closing\uff08\u7de0\u3081\u6255\u3044\uff09\n- each_time\uff08\u90fd\u5ea6\u6255\u3044\uff09",
+                                "description": "\u652f\u6255\u65b9\u6cd5\u306e\u7a2e\u985e\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306e\u652f\u6255\u65b9\u6cd5\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- closing\uff08\u7de0\u3081\u8acb\u6c42\uff09\n- each_time\uff08\u90fd\u5ea6\u8acb\u6c42\uff09",
                                 "example": "closing",
                                 "$ref": "#/components/schemas/TermsType"
                             },
@@ -1507,14 +1913,6 @@
                                     "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u6709\u52b9\u306a\u30e1\u30fc\u30eb\u30a2\u30c9\u30ec\u30b9\u5f62\u5f0f\u3067\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u6700\u5927255\u6587\u5b57\u307e\u3067\u5165\u529b\u3067\u304d\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- tanaka@example.com\n- yamada@example.com",
                                     "example": "tanaka@example.com",
                                     "maxLength": 255
-                                },
-                                "person_in_charge_id": {
-                                    "type": [
-                                        "integer",
-                                        "null"
-                                    ],
-                                    "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u793e\u5185\u62c5\u5f53\u8005\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u793e\u5185\u62c5\u5f53\u8005\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\nusers\u30c6\u30fc\u30d6\u30eb\u306b\u5b58\u5728\u3059\u308b\u30e6\u30fc\u30b6\u30fcID\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- 1\uff08\u7530\u4e2d\u592a\u90ce\uff09\n- 2\uff08\u5c71\u7530\u82b1\u5b50\uff09",
-                                    "example": 1
                                 },
                                 "role": {
                                     "type": [
@@ -1869,14 +2267,6 @@
                                     "example": "tanaka@example.com",
                                     "maxLength": 255
                                 },
-                                "person_in_charge_id": {
-                                    "type": [
-                                        "integer",
-                                        "null"
-                                    ],
-                                    "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u793e\u5185\u62c5\u5f53\u8005\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u793e\u5185\u62c5\u5f53\u8005\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\nusers\u30c6\u30fc\u30d6\u30eb\u306b\u5b58\u5728\u3059\u308b\u30e6\u30fc\u30b6\u30fcID\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- 1\uff08\u7530\u4e2d\u592a\u90ce\uff09\n- 2\uff08\u5c71\u7530\u82b1\u5b50\uff09",
-                                    "example": 1
-                                },
                                 "role": {
                                     "type": [
                                         "string",
@@ -2189,7 +2579,7 @@
                             "string",
                             "null"
                         ],
-                        "description": "\u96fb\u8a71\u756a\u53f7 \u753b\u9762\u5e38\u306b\u8868\u793a\u3059\u308b\u96fb\u8a71\u756a\u53f7\u3067\u3059\u3002",
+                        "description": "\u96fb\u8a71\u756a\u53f7 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u96fb\u8a71\u756a\u53f7\u3067\u3059\u3002",
                         "examples": [
                             "123-456-7890"
                         ]

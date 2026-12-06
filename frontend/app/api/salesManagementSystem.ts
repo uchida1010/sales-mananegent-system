@@ -16,6 +16,78 @@ export const ClosingDay = {
   end_of_month: 'end_of_month',
 } as const;
 
+export interface CustomerContactResource {
+  /** 取引先担当者ID システム内で取引先担当者を一意で識別する番号です。 */
+  id: number;
+  /** 取引先の担当者名 画面上に表示する取引先の担当者です。 */
+  name: string;
+  /**
+     * 取引先担当者の電話番号(代表) 画面上に表示する取引先担当者の電話番号(代表)です。
+     * @nullable
+     */
+  tel: string | null;
+  /**
+     * 取引先担当者の携帯番号 画面上に表示する取引先担当者の携帯番号です。
+     * @nullable
+     */
+  mobile: string | null;
+  /**
+     * 取引先担当者のメールアドレス 画面上に表示する取引先担当者のメールアドレスです。
+     * @nullable
+     */
+  email: string | null;
+  /**
+     * 取引先担当者の役割 画面上に表示する取引先担当者の役割です。
+     * @nullable
+     */
+  role: string | null;
+  /**
+     * 取引先担当者の役職 画面上に表示する取引先担当者の役職です。
+     * @nullable
+     */
+  position: string | null;
+  /**
+     * 取引先担当者の有効状態 取引先担当者の有効状態です。
+     *
+     * 値例：
+     * - true(有効)
+     * - false(無効)
+     */
+  is_active: number;
+  /**
+     * 備考 取引先担当者に関する補足情報や注意事項です。
+     * @nullable
+     */
+  remarks: string | null;
+}
+
+export interface CustomerDeliveryAddressResource {
+  /** 配送情報ID システム内で配送情報を一意で識別する番号です。 */
+  id: number;
+  /** 出荷元名または納品先名 画面上に表示する出荷元名または納品先名です。 */
+  name: string;
+  /**
+     * 出荷元または納品先の担当者名 画面上に表示する出荷元または納品先の担当者名です。
+     * @nullable
+     */
+  contact_name: string | null;
+  /**
+     * 出荷元または納品先の住所 画面上に表示する出荷元または納品先の住所です。
+     * @nullable
+     */
+  address: string | null;
+  /**
+     * 出荷元または納品先の電話番号 画面上に表示する出荷元または納品先の電話番号です。
+     * @nullable
+     */
+  tel: string | null;
+  /**
+     * 備考 出荷元または納品先に関する補足情報や注意事項です。
+     * @nullable
+     */
+  remarks: string | null;
+}
+
 /**
  * 担当者 画面上に表示する担当者です。
  * 取引先は誰が担当するのかを管理します。
@@ -27,7 +99,7 @@ export type CustomerResourcePersonInCharge = {
 } | null;
 
 /**
- * リード獲得元 画面上に表示するリード獲得元
+ * リード獲得元 画面上に表示するリード獲得元です。
  * 取引先になった経路やきっかけを管理します。
  *
  * 値の例：
@@ -41,16 +113,76 @@ export type CustomerResourceLeadSource = {
   name: string;
 } | null;
 
+export type TermsType = typeof TermsType[keyof typeof TermsType];
+
+
+export const TermsType = {
+  closing: 'closing',
+  each_time: 'each_time',
+} as const;
+
+export type PaymentMonth = typeof PaymentMonth[keyof typeof PaymentMonth];
+
+
+export const PaymentMonth = {
+  next_month: 'next_month',
+  month_after_next: 'month_after_next',
+} as const;
+
+export type PaymentDay = typeof PaymentDay[keyof typeof PaymentDay];
+
+
+export const PaymentDay = {
+  NUMBER_5: '5',
+  NUMBER_10: '10',
+  NUMBER_15: '15',
+  NUMBER_20: '20',
+  NUMBER_25: '25',
+  end_of_month: 'end_of_month',
+} as const;
+
+export type DueType = typeof DueType[keyof typeof DueType];
+
+
+export const DueType = {
+  advance: 'advance',
+  three_business_days: 'three_business_days',
+  seven_business_days: 'seven_business_days',
+  immediate: 'immediate',
+} as const;
+
 export interface CustomerResource {
   /** 取引先ID システム内で取引先を一意で識別する番号です。 */
   id: number;
   /** 取引先名 画面上に表示する取引先名です。 */
   name: string;
   /**
+     * 取引先名(よみがな) 画面上に表示する取引先名(よみがな)です。
+     * 検索などをする際に使用します。
+     * @nullable
+     */
+  name_kana: string | null;
+  /**
+     * 取引先名(略称) 画面上に表示する取引先名(略称)です。
+     * 検索などをする際に使用します。
+     * @nullable
+     */
+  short_name: string | null;
+  /**
      * 住所 画面上に表示する取引先の住所です。
      * @nullable
      */
   address: string | null;
+  /**
+     * 電話番号(代表) 画面上に表示する取引先の電話番号(代表)です。
+     * @nullable
+     */
+  tel: string | null;
+  /**
+     * FAX番号 画面上に表示する取引先のFAX番号です。
+     * @nullable
+     */
+  fax: string | null;
   /**
      * 担当者 画面上に表示する担当者です。
      * 取引先は誰が担当するのかを管理します。
@@ -58,7 +190,7 @@ export interface CustomerResource {
      */
   person_in_charge?: CustomerResourcePersonInCharge;
   /**
-     * リード獲得元 画面上に表示するリード獲得元
+     * リード獲得元 画面上に表示するリード獲得元です。
      * 取引先になった経路やきっかけを管理します。
      *
      * 値の例：
@@ -68,6 +200,31 @@ export interface CustomerResource {
      * @nullable
      */
   lead_source?: CustomerResourceLeadSource;
+  /**
+     * 有効状態 取引先の有効状態を表しています。
+     *
+     * 値の意味：
+     * - true(有効)
+     * - false(無効)
+     */
+  is_active: number;
+  /**
+     * 備考 取引先に関する補足情報や注意事項を表示します。
+     * @nullable
+     */
+  remarks: string | null;
+  payment_type: TermsType | null;
+  payment_closing_day: ClosingDay | null;
+  payment_month: PaymentMonth | null;
+  payment_day: PaymentDay | null;
+  payment_due_type: DueType | null;
+  billing_type: TermsType | null;
+  billing_closing_day: ClosingDay | null;
+  billing_payment_month: PaymentMonth | null;
+  billing_payment_day: PaymentDay | null;
+  billing_due_type: DueType | null;
+  contacts?: CustomerContactResource[];
+  deliveries?: CustomerDeliveryAddressResource[];
 }
 
 export type CustomerStoreRequestContactsItem = {
@@ -121,17 +278,6 @@ export type CustomerStoreRequestContactsItem = {
      * @nullable
      */
   email?: string | null;
-  /**
-     * 取引先担当者の社内担当者を指定します。 新規登録する取引先に紐づく各取引先担当者の社内担当者を指定してください。
-     * usersテーブルに存在するユーザーIDを指定します。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 1（田中太郎）
-     * - 2（山田花子）
-     * @nullable
-     */
-  person_in_charge_id?: number | null;
   /**
      * 取引先担当者の役割を指定します。 新規登録する取引先に紐づく各取引先担当者の役割を指定してください。
      * 最大255文字まで入力できます。
@@ -241,44 +387,6 @@ export type CustomerStoreRequestDeliveriesItem = {
      */
   remarks?: string | null;
 };
-
-export type TermsType = typeof TermsType[keyof typeof TermsType];
-
-
-export const TermsType = {
-  closing: 'closing',
-  each_time: 'each_time',
-} as const;
-
-export type PaymentMonth = typeof PaymentMonth[keyof typeof PaymentMonth];
-
-
-export const PaymentMonth = {
-  next_month: 'next_month',
-  month_after_next: 'month_after_next',
-} as const;
-
-export type PaymentDay = typeof PaymentDay[keyof typeof PaymentDay];
-
-
-export const PaymentDay = {
-  NUMBER_5: '5',
-  NUMBER_10: '10',
-  NUMBER_15: '15',
-  NUMBER_20: '20',
-  NUMBER_25: '25',
-  end_of_month: 'end_of_month',
-} as const;
-
-export type DueType = typeof DueType[keyof typeof DueType];
-
-
-export const DueType = {
-  advance: 'advance',
-  three_business_days: 'three_business_days',
-  seven_business_days: 'seven_business_days',
-  immediate: 'immediate',
-} as const;
 
 export interface CustomerStoreRequest {
   /**
@@ -479,17 +587,6 @@ export type CustomerUpdateRequestContactsItem = {
      * @nullable
      */
   email?: string | null;
-  /**
-     * 取引先担当者の社内担当者を指定します。 新規登録する取引先に紐づく各取引先担当者の社内担当者を指定してください。
-     * usersテーブルに存在するユーザーIDを指定します。
-     * 必要がない場合は省略できます。
-     *
-     * 入力例：
-     * - 1（田中太郎）
-     * - 2（山田花子）
-     * @nullable
-     */
-  person_in_charge_id?: number | null;
   /**
      * 取引先担当者の役割を指定します。 新規登録する取引先に紐づく各取引先担当者の役割を指定してください。
      * 最大255文字まで入力できます。
@@ -842,7 +939,7 @@ export interface UserResource {
   /** メールアドレス ログインおよび通知に利用します。 */
   email: string;
   /**
-     * 電話番号 画面常に表示する電話番号です。
+     * 電話番号 画面上に表示する電話番号です。
      * @nullable
      */
   phone: string | null;
@@ -1281,6 +1378,10 @@ export type CustomerStore201 = {
   data: CustomerResource;
 };
 
+export type CustomerShow200 = {
+  data: CustomerResource;
+};
+
 export type LeadSourcesIndex200 = {
   data: LeadSourceResource[];
 };
@@ -1508,7 +1609,7 @@ export const customerStore = (
 export const customerShow = (
     customer: number,
  ) => {
-      return customInstance<void>(
+      return customInstance<CustomerShow200>(
       {url: `/customer/${customer}`, method: 'GET'
     },
       );
