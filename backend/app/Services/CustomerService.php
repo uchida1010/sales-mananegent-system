@@ -38,7 +38,6 @@ class CustomerService
      *         email?: string|null,
      *         role?: string|null,
      *         position?: string|null,
-     *         person_in_charge_id?: int|null,
      *         is_active?: bool,
      *         remarks?: string|null
      *     }>,

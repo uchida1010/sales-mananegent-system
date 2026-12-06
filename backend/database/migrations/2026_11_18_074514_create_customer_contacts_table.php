@@ -26,12 +26,6 @@ return new class extends Migration
             $table->string('role')->nullable()->comment('役割');
             $table->string('position')->nullable()->comment('役職');
 
-            $table->foreignId('person_in_charge_id')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete()
-                ->comment('担当者ID');
-
             $table->boolean('is_active')->default(true)->comment('有効状態');
             $table->text('remarks')->nullable()->comment('備考');
 

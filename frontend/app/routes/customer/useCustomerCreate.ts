@@ -65,7 +65,18 @@ export const useCustomerCreate = () => {
     billing_payment_day: null,
     billing_due_type: null,
 
-    contacts: [],
+    contacts: [
+      {
+        name: "",
+        tel: "",
+        mobile: "",
+        email: "",
+        role: "",
+        position: "",
+        is_active: true,
+        remarks: "",
+      },
+    ],
     deliveries: [],
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -83,7 +94,6 @@ export const useCustomerCreate = () => {
           email: "",
           role: "",
           position: "",
-          person_in_charge_id: null,
           is_active: true,
           remarks: "",
         },

@@ -453,21 +453,6 @@ class CustomerUpdateRequest extends FormRequest
             'contacts.*.email' => ['nullable', 'email', 'max:255'],
 
             /**
-             * 取引先担当者の社内担当者を指定します。
-             *
-             * 新規登録する取引先に紐づく各取引先担当者の社内担当者を指定してください。
-             * usersテーブルに存在するユーザーIDを指定します。
-             * 必要がない場合は省略できます。
-             *
-             * 入力例：
-             * - 1（田中太郎）
-             * - 2（山田花子）
-             *
-             * @example 1
-             */
-            'contacts.*.person_in_charge_id' => ['nullable', 'integer', 'exists:users,id'],
-
-            /**
              * 取引先担当者の役割を指定します。
              *
              * 新規登録する取引先に紐づく各取引先担当者の役割を指定してください。

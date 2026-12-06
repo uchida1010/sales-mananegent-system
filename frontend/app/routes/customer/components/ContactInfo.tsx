@@ -136,37 +136,6 @@ export function ContactInfo({
             </div>
 
             <div className="flex flex-col">
-              <label
-                htmlFor={`contact-person-in-charge-id-${index}`}
-                className="mb-1 text-gray-600"
-              >
-                <div className="text-sm font-medium">営業担当者</div>
-              </label>
-
-              <select
-                id={`contact-person-in-charge-id-${index}`}
-                name="contacts[${index}][person_in_charge_id]"
-                value={contact.person_in_charge_id ?? ""}
-                onChange={(e) => handleContactChange(index, "person_in_charge_id", e.target.value)}
-                className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm
-                     outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-              >
-                <option value="">選択してください</option>
-                {users.map((user) => (
-                  <option key={user.id} value={user.id}>
-                    {user.name}
-                  </option>
-                ))}
-              </select>
-
-              {errors[`contacts.${index}.person_in_charge_id`]?.[0] && (
-                <div className="mt-1 text-sm text-red-500">
-                  {errors[`contacts.${index}.person_in_charge_id`]?.[0]}
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-col">
               <label htmlFor={`contact-tel-${index}`} className="mb-1 text-gray-600">
                 <div className="text-sm font-medium">電話番号</div>
               </label>
