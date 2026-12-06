@@ -4,6 +4,7 @@ import { Pagination } from "@mantine/core";
 import type { Route } from "./+types/index";
 import { customerIndex, leadSourcesIndex, userIndex } from "~/api/salesManagementSystem";
 import { useNavigate, redirect } from "react-router";
+import { FileText } from "lucide-react";
 import {
   buildCustomerIndexParams,
   parseCustomerSearchParams,
@@ -265,6 +266,7 @@ export default function CustomerIndex({
               <table className="min-w-full text-left text-sm">
                 <thead className="bg-gray-200 text-gray-600 border-b border-gray-200">
                   <tr className="divide-x divide-white">
+                    <th className="w-16 px-4 py-3 font-semibold">操作</th>
                     <th className="w-32 px-4 py-3 font-semibold">取引先ID</th>
                     <th className="w-64 px-4 py-3 font-semibold">取引先名</th>
                     <th className="w-72 px-4 py-3 font-semibold">住所</th>
@@ -278,6 +280,16 @@ export default function CustomerIndex({
                 <tbody className="divide-x divide-gray-200">
                   {customers.map((customer) => (
                     <tr key={customer.id} className="hover:bg-gray-50 divide-x divide-gray-200">
+                      <td className="px-4 py-3 text-left">
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/customer/show/${customer.id}`)}
+                          className="cursor-pointer text-gray-600 hover:text-blue-600"
+                          aria-label="取引先詳細"
+                        >
+                          <FileText size={18} />
+                        </button>
+                      </td>
                       <td className="px-4 py-3 text-left">{customer.id}</td>
                       <td className="px-4 py-3">{customer.name}</td>
                       <td className="px-4 py-3">{customer.address}</td>
