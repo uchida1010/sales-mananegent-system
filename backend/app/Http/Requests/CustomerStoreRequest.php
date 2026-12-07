@@ -660,7 +660,6 @@ class CustomerStoreRequest extends FormRequest
             'contacts.*.tel' => '連絡先電話番号',
             'contacts.*.mobile' => '連絡先電話番号',
             'contacts.*.email' => '連絡先メールアドレス',
-            'contacts.*.person_in_charge_id' => '社内担当者',
             'contacts.*.role' => '役割',
             'contacts.*.position' => '役割',
             'contacts.*.remarks' => '連絡先備考',

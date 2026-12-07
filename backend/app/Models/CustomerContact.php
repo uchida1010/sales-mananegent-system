@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CustomerContact extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -19,7 +22,6 @@ class CustomerContact extends Model
         'email',
         'role',
         'position',
-        'person_in_charge_id',
         'is_active',
         'remarks',
     ];
@@ -30,13 +32,5 @@ class CustomerContact extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'customer_id');
-    }
-
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function personInCharge(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'person_in_charge_id');
     }
 }
