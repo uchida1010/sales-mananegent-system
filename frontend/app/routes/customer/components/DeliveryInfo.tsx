@@ -165,7 +165,7 @@ export function DeliveryInfo({
                 name={`delivery-[${index}][remarks]`}
                 rows={2}
                 value={deliveries?.remarks ?? ""}
-                onChange={(e) => handleDeliveryChange(0, "remarks", e.target.value)}
+                onChange={(e) => handleDeliveryChange(index, "remarks", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400
                      focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
