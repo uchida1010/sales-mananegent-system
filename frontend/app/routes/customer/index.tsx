@@ -4,7 +4,7 @@ import { Pagination } from "@mantine/core";
 import type { Route } from "./+types/index";
 import { customerIndex, leadSourcesIndex, userIndex } from "~/api/salesManagementSystem";
 import { useNavigate, redirect } from "react-router";
-import { FileText } from "lucide-react";
+import { IconFileText } from "@tabler/icons-react";
 import {
   buildCustomerIndexParams,
   parseCustomerSearchParams,
@@ -287,7 +287,7 @@ export default function CustomerIndex({
                           className="cursor-pointer text-gray-600 hover:text-blue-600"
                           aria-label="取引先詳細"
                         >
-                          <FileText size={18} />
+                          <IconFileText size={18} />
                         </button>
                       </td>
                       <td className="px-4 py-3 text-left">{customer.id}</td>
