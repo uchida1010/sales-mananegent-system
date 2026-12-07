@@ -33,7 +33,7 @@ class CustomerDeliveryAddressResource extends JsonResource
              *
              * 画面上に表示する出荷元名または納品先名です。
              *
-             * @example 田中太郎
+             * @example 大阪商事株式会社
              */
             'name' => $this->name,
 
@@ -42,7 +42,7 @@ class CustomerDeliveryAddressResource extends JsonResource
              *
              * 画面上に表示する出荷元または納品先の担当者名です。
              *
-             * @example 06-999-9999
+             * @example 田中太郎
              */
             'contact_name' => $this->contact_name,
 
@@ -51,7 +51,7 @@ class CustomerDeliveryAddressResource extends JsonResource
              *
              * 画面上に表示する出荷元または納品先の住所です。
              *
-             * @example 090-1234-5678
+             * @example 大阪府大阪市淀川区1-1-1
              */
             'address' => $this->address,
 
@@ -60,7 +60,7 @@ class CustomerDeliveryAddressResource extends JsonResource
              *
              * 画面上に表示する出荷元または納品先の電話番号です。
              *
-             * @example tanaka@example.com
+             * @example 06-999-9999
              */
             'tel' => $this->tel,
 
