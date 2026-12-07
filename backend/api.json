@@ -1300,7 +1300,7 @@
                         "type": "string",
                         "description": "\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d\u3067\u3059\u3002",
                         "examples": [
-                            "\u7530\u4e2d\u592a\u90ce"
+                            "\u5927\u962a\u5546\u4e8b\u682a\u5f0f\u4f1a\u793e"
                         ]
                     },
                     "contact_name": {
@@ -1310,7 +1310,7 @@
                         ],
                         "description": "\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u62c5\u5f53\u8005\u540d \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u62c5\u5f53\u8005\u540d\u3067\u3059\u3002",
                         "examples": [
-                            "06-999-9999"
+                            "\u7530\u4e2d\u592a\u90ce"
                         ]
                     },
                     "address": {
@@ -1320,7 +1320,7 @@
                         ],
                         "description": "\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u4f4f\u6240 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u4f4f\u6240\u3067\u3059\u3002",
                         "examples": [
-                            "090-1234-5678"
+                            "\u5927\u962a\u5e9c\u5927\u962a\u5e02\u6dc0\u5ddd\u533a1-1-1"
                         ]
                     },
                     "tel": {
@@ -1330,7 +1330,7 @@
                         ],
                         "description": "\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u96fb\u8a71\u756a\u53f7 \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u51fa\u8377\u5143\u307e\u305f\u306f\u7d0d\u54c1\u5148\u306e\u96fb\u8a71\u756a\u53f7\u3067\u3059\u3002",
                         "examples": [
-                            "tanaka@example.com"
+                            "06-999-9999"
                         ]
                     },
                     "remarks": {
