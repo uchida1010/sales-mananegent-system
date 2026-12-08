@@ -85,7 +85,6 @@ export default function CustomerCreate({
               />
 
               <ContactInfo
-                users={users}
                 storeForm={storeForm}
                 handleContactChange={handleContactChange}
                 handleAddContact={handleAddContact}
