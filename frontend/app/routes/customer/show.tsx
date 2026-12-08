@@ -293,6 +293,10 @@ export default function CustomerShow({
                   <h2 className="font-bold">連絡先情報</h2>
                 </div>
 
+                {!customer.contacts?.length && (
+                  <p className="text-sm text-gray-500">連絡先の登録がありません。</p>
+                )}
+
                 {customer.contacts?.map((contact, index) => (
                   <div
                     key={contact.id}
@@ -398,6 +402,9 @@ export default function CustomerShow({
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2">
                   <h2 className="font-bold">配送情報</h2>
                 </div>
+                {!customer.deliveries?.length && (
+                  <p className="text-sm text-gray-500">配送情報の登録がありません。</p>
+                )}
                 {customer.deliveries?.map((delivery, index) => (
                   <div
                     key={delivery.id}
