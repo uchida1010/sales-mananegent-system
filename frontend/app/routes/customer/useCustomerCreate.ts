@@ -1,6 +1,11 @@
 import { useState, useRef } from "react";
 
-import { customerStore, type CustomerStoreRequest } from "~/api/salesManagementSystem";
+import {
+  customerStore,
+  type CustomerStoreRequest,
+  type CustomerStoreRequestContactsItem,
+  type CustomerStoreRequestDeliveriesItem,
+} from "~/api/salesManagementSystem";
 import { useNavigate } from "react-router";
 import Axios from "axios";
 
@@ -35,13 +40,26 @@ export type ValidationErrors = {
   [key: `deliveries.${number}.${string}`]: string[] | undefined;
 };
 
+export type CustomerContactForm = CustomerStoreRequestContactsItem & {
+  clientId: string;
+};
+
+export type CustomerDeliveryForm = CustomerStoreRequestDeliveriesItem & {
+  clientId: string;
+};
+
+export type CustomerForm = Omit<CustomerStoreRequest, "contacts" | "deliveries"> & {
+  contacts: CustomerContactForm[];
+  deliveries: CustomerDeliveryForm[];
+};
+
 export type ValidationErrorResponse = {
   message: string;
   errors: ValidationErrors;
 };
 
 export const useCustomerCreate = () => {
-  const [storeForm, setStoreForm] = useState<CustomerStoreRequest>({
+  const [storeForm, setStoreForm] = useState<CustomerForm>({
     name: "",
     name_kana: "",
     short_name: "",
@@ -67,6 +85,7 @@ export const useCustomerCreate = () => {
 
     contacts: [
       {
+        clientId: crypto.randomUUID(),
         name: "",
         tel: "",
         mobile: "",
@@ -88,6 +107,7 @@ export const useCustomerCreate = () => {
       contacts: [
         ...(prev.contacts ?? []),
         {
+          clientId: crypto.randomUUID(),
           name: "",
           tel: "",
           mobile: "",
@@ -107,6 +127,7 @@ export const useCustomerCreate = () => {
       deliveries: [
         ...(prev.deliveries ?? []),
         {
+          clientId: crypto.randomUUID(),
           name: "",
           contact_name: "",
           address: "",
@@ -212,7 +233,11 @@ export const useCustomerCreate = () => {
     setErrors({});
 
     try {
-      await customerStore(storeForm);
+      await customerStore({
+        ...storeForm,
+        contacts: storeForm.contacts.map(({ clientId, ...contact }) => contact),
+        deliveries: storeForm.deliveries.map(({ clientId, ...delivery }) => delivery),
+      });
 
       navigate("/customer");
     } catch (err) {

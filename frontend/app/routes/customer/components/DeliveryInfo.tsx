@@ -1,8 +1,8 @@
 import { type CustomerStoreRequest } from "~/api/salesManagementSystem";
-import type { ValidationErrors } from "../useCustomerCreate.ts";
+import type { CustomerForm, ValidationErrors } from "../useCustomerCreate.ts";
 
 type BasicInfoProps = {
-  storeForm: CustomerStoreRequest;
+  storeForm: CustomerForm;
   handleDeliveryChange: (
     index: number,
     key: keyof NonNullable<CustomerStoreRequest["deliveries"]>[number],
@@ -34,8 +34,11 @@ export function DeliveryInfo({
           ＋ 配送先を追加
         </button>
       </div>
-      {storeForm.deliveries?.map((deliveries, index) => (
-        <div className="flex flex-col gap-4 rounded-md border border-gray-200 bg-gray-50 p-4">
+      {storeForm.deliveries?.map((delivery, index) => (
+        <div
+          key={delivery.clientId}
+          className="flex flex-col gap-4 rounded-md border border-gray-200 bg-gray-50 p-4"
+        >
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-gray-700">配送情報 {`${index + 1}`}</h3>
 
@@ -64,7 +67,7 @@ export function DeliveryInfo({
                 name={`delivery-[${index}][name]`}
                 type="text"
                 maxLength={255}
-                value={deliveries.name ?? ""}
+                value={delivery.name ?? ""}
                 onChange={(e) => handleDeliveryChange(index, "name", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400
@@ -88,7 +91,7 @@ export function DeliveryInfo({
                 name={`delivery-[${index}][contact-name]`}
                 type="text"
                 maxLength={255}
-                value={deliveries?.contact_name ?? ""}
+                value={delivery?.contact_name ?? ""}
                 onChange={(e) => handleDeliveryChange(index, "contact_name", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400
@@ -117,7 +120,7 @@ export function DeliveryInfo({
                 name={`delivery-[${index}][delivery-address]`}
                 type="text"
                 maxLength={255}
-                value={deliveries?.address ?? ""}
+                value={delivery?.address ?? ""}
                 onChange={(e) => handleDeliveryChange(index, "address", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400
@@ -141,7 +144,7 @@ export function DeliveryInfo({
                 name={`delivery-[${index}][tel]`}
                 type="tel"
                 maxLength={50}
-                value={deliveries?.tel ?? ""}
+                value={delivery?.tel ?? ""}
                 onChange={(e) => handleDeliveryChange(index, "tel", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400
@@ -164,7 +167,7 @@ export function DeliveryInfo({
                 id={`delivery-remarks-${index}`}
                 name={`delivery-[${index}][remarks]`}
                 rows={2}
-                value={deliveries?.remarks ?? ""}
+                value={delivery?.remarks ?? ""}
                 onChange={(e) => handleDeliveryChange(index, "remarks", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400

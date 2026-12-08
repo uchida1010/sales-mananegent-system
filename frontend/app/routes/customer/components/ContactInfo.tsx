@@ -1,9 +1,8 @@
-import { type UserResource, type CustomerStoreRequest } from "~/api/salesManagementSystem";
-import type { ValidationErrors } from "../useCustomerCreate.ts";
+import { type CustomerStoreRequest } from "~/api/salesManagementSystem";
+import type { ValidationErrors, CustomerForm } from "../useCustomerCreate.ts";
 
 type BasicInfoProps = {
-  users: UserResource[];
-  storeForm: CustomerStoreRequest;
+  storeForm: CustomerForm;
   handleContactChange: (
     index: number,
     key: keyof NonNullable<CustomerStoreRequest["contacts"]>[number],
@@ -15,7 +14,6 @@ type BasicInfoProps = {
 };
 
 export function ContactInfo({
-  users,
   storeForm,
   handleContactChange,
   handleAddContact,
@@ -42,7 +40,10 @@ export function ContactInfo({
       )}
 
       {storeForm.contacts?.map((contact, index) => (
-        <div className="flex flex-col gap-4 rounded-md border border-gray-200 bg-gray-50 p-4">
+        <div
+          key={contact.clientId}
+          className="flex flex-col gap-4 rounded-md border border-gray-200 bg-gray-50 p-4"
+        >
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-gray-700">連絡先 {`${index + 1}`}</h3>
 
