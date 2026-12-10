@@ -1,8 +1,9 @@
 import { type CustomerStoreRequest } from "~/api/salesManagementSystem";
-import type { CustomerForm, ValidationErrors } from "../useCustomerCreate.ts";
+import type { ValidationErrors, CustomerCreateForm } from "../useCustomerCreate.ts";
+import type { CustomerEditForm } from "../useCustomerEdit";
 
 type BasicInfoProps = {
-  storeForm: CustomerForm;
+  form: CustomerCreateForm | CustomerEditForm;
   handleDeliveryChange: (
     index: number,
     key: keyof NonNullable<CustomerStoreRequest["deliveries"]>[number],
@@ -14,7 +15,7 @@ type BasicInfoProps = {
 };
 
 export function DeliveryInfo({
-  storeForm,
+  form,
   handleDeliveryChange,
   handleAddDelivery,
   handleRemoveDelivery,
@@ -34,7 +35,7 @@ export function DeliveryInfo({
           ＋ 配送先を追加
         </button>
       </div>
-      {storeForm.deliveries?.map((delivery, index) => (
+      {form.deliveries?.map((delivery, index) => (
         <div
           key={delivery.clientId}
           className="flex flex-col gap-4 rounded-md border border-gray-200 bg-gray-50 p-4"

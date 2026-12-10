@@ -48,7 +48,7 @@ export type CustomerDeliveryForm = CustomerStoreRequestDeliveriesItem & {
   clientId: string;
 };
 
-export type CustomerForm = Omit<CustomerStoreRequest, "contacts" | "deliveries"> & {
+export type CustomerCreateForm = Omit<CustomerStoreRequest, "contacts" | "deliveries"> & {
   contacts: CustomerContactForm[];
   deliveries: CustomerDeliveryForm[];
 };
@@ -59,7 +59,7 @@ export type ValidationErrorResponse = {
 };
 
 export const useCustomerCreate = () => {
-  const [storeForm, setStoreForm] = useState<CustomerForm>({
+  const [storeForm, setStoreForm] = useState<CustomerCreateForm>({
     name: "",
     name_kana: "",
     short_name: "",

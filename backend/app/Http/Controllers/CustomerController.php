@@ -114,7 +114,11 @@ class CustomerController extends Controller
      */
     public function update(Customer $customer, CustomerUpdateRequest $request)
     {
-        //
+        $customerUpdate = $this->service->update($customer, $request->validated());
+
+        return (new CustomerResource($customerUpdate))
+            ->response()
+            ->setStatusCode(200);
     }
 
     /**

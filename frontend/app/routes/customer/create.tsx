@@ -14,14 +14,14 @@ export function meta() {
 
 export async function clientLoader() {
   try {
-    const [usersResponse, leadSourcesResource] = await Promise.all([
+    const [usersResponse, leadSourcesResponse] = await Promise.all([
       userIndex(),
       leadSourcesIndex(),
     ]);
 
     return {
       users: usersResponse.data,
-      leadSources: leadSourcesResource.data,
+      leadSources: leadSourcesResponse.data,
     };
   } catch (error) {
     if (Axios.isAxiosError(error) && error.response?.status === 401) {
@@ -79,13 +79,13 @@ export default function CustomerCreate({
               <BasicInfo
                 users={users}
                 leadSources={leadSources}
-                storeForm={storeForm}
+                form={storeForm}
                 handleChange={handleChange}
                 errors={errors}
               />
 
               <ContactInfo
-                storeForm={storeForm}
+                form={storeForm}
                 handleContactChange={handleContactChange}
                 handleAddContact={handleAddContact}
                 handleRemoveContact={handleRemoveContact}
@@ -93,7 +93,7 @@ export default function CustomerCreate({
               />
 
               <DeliveryInfo
-                storeForm={storeForm}
+                form={storeForm}
                 handleDeliveryChange={handleDeliveryChange}
                 handleAddDelivery={handleAddDelivery}
                 handleRemoveDelivery={handleRemoveDelivery}

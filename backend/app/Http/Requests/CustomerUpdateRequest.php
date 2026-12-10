@@ -18,7 +18,7 @@ class CustomerUpdateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -390,6 +390,16 @@ class CustomerUpdateRequest extends FormRequest
             'contacts' => ['required', 'array', 'min:1'],
 
             /**
+             * 取引先担当者IDを指定します。
+             *
+             * 取引先担当者を更新する場合は、登録済みのIDを指定してください。
+             * 新しく取引先担当者を追加する場合は、IDを省略するかnullを指定してください。
+             *
+             * @example 1
+             */
+            'contacts.*.id' => ['nullable', 'integer'],
+
+            /**
              * 取引先担当者の氏名を指定します。
              *
              * 新規登録する取引先に紐づく各取引先担当者の氏名を指定してください。
@@ -534,6 +544,16 @@ class CustomerUpdateRequest extends FormRequest
              *           ]
              */
             'deliveries' => ['nullable', 'array'],
+
+            /**
+             * 配送先IDを指定します。
+             *
+             * 配送情報を更新する場合は、登録済みのIDを指定してください。
+             * 新しく配送情報を追加する場合は、IDを省略するかnullを指定してください。
+             *
+             * @example 1
+             */
+            'deliveries.*.id' => ['nullable', 'integer'],
 
             /**
              * 配送情報の出荷元名または納品先名を指定します。

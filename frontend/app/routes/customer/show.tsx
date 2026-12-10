@@ -9,7 +9,7 @@ import {
   DueType,
 } from "~/api/salesManagementSystem";
 import Axios from "axios";
-import { redirect } from "react-router";
+import { redirect, useNavigate } from "react-router";
 import type { Route } from "./+types/show";
 
 const termsTypeLabels: Record<TermsType, string> = {
@@ -68,13 +68,37 @@ export default function CustomerShow({
   loaderData: Awaited<ReturnType<typeof clientLoader>>;
 }) {
   const { customer } = loaderData;
+  const navigate = useNavigate();
 
   return (
     <>
       <div className="flex md:flex-row bg-gray-100">
         <DoubleNavbar />
         <main className="flex-1 p-6">
-          <h1 className="font-bold">取引先閲覧</h1>
+          <div className="flex items-center gap-4">
+            <h1 className="font-bold">取引先閲覧</h1>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => navigate(`/customer/edit/${customer.id}`)}
+                className="bg-blue-500 text-white px-3 py-1 rounded-sm
+        hover:bg-blue-600 active:bg-blue-700 transition-colors"
+              >
+                <div className="text-sm">編集</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate("/customer")}
+                className="bg-white text-black px-3 py-1 rounded-sm
+    border border-gray-300
+    hover:bg-gray-300 active:bg-gray-200 transition-colors"
+              >
+                <div className="text-sm">一覧へ戻る</div>
+              </button>
+            </div>
+          </div>
           <div className="mt-2 flex gap-4">
             <div className="mt-2 flex w-full max-w-4xl flex-col gap-4">
               <section className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6">

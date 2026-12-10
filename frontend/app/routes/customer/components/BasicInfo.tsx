@@ -8,7 +8,8 @@ import {
   PaymentDay,
   DueType,
 } from "~/api/salesManagementSystem";
-import type { ValidationErrors } from "../useCustomerCreate.ts";
+import type { ValidationErrors, CustomerCreateForm } from "../useCustomerCreate.ts";
+import type { CustomerEditForm } from "../useCustomerEdit";
 
 const termsTypeLabels: Record<TermsType, string> = {
   closing: "締め請求",
@@ -47,15 +48,15 @@ const dueTypeLabels: Record<DueType, string> = {
 type BasicInfoProps = {
   users: UserResource[];
   leadSources: LeadSourceResource[];
-  storeForm: CustomerStoreRequest;
+  form: CustomerCreateForm | CustomerEditForm;
   handleChange: (
-    key: keyof CustomerStoreRequest,
-    value: CustomerStoreRequest[keyof CustomerStoreRequest],
+    key: keyof (CustomerCreateForm | CustomerEditForm),
+    value: (CustomerCreateForm | CustomerEditForm)[keyof (CustomerCreateForm | CustomerEditForm)],
   ) => void;
   errors: ValidationErrors;
 };
 
-export function BasicInfo({ users, leadSources, storeForm, handleChange, errors }: BasicInfoProps) {
+export function BasicInfo({ users, leadSources, form, handleChange, errors }: BasicInfoProps) {
   return (
     <section className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6">
       <h2 className="border-b border-gray-200 pb-2 font-bold">基本情報</h2>
@@ -74,7 +75,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="name"
             name="name"
             type="text"
-            value={storeForm.name}
+            value={form.name}
             onChange={(e) => handleChange("name", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                        outline-none placeholder:text-gray-400
@@ -92,7 +93,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="name_kana"
             name="name_kana"
             type="text"
-            value={storeForm.name_kana ?? ""}
+            value={form.name_kana ?? ""}
             onChange={(e) => handleChange("name_kana", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                        outline-none placeholder:text-gray-400
@@ -112,7 +113,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="short_name"
             name="short_name"
             type="text"
-            value={storeForm.short_name ?? ""}
+            value={form.short_name ?? ""}
             onChange={(e) => handleChange("short_name", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                        outline-none placeholder:text-gray-400
@@ -131,7 +132,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
           <select
             id="person_in_charge_id"
             name="person_in_charge_id"
-            value={storeForm.person_in_charge_id ?? ""}
+            value={form.person_in_charge_id ?? ""}
             onChange={(e) => handleChange("person_in_charge_id", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm
                        outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
@@ -157,7 +158,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="address"
             name="address"
             type="text"
-            value={storeForm.address ?? ""}
+            value={form.address ?? ""}
             onChange={(e) => handleChange("address", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                        outline-none placeholder:text-gray-400
@@ -177,7 +178,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="tel"
             name="tel"
             type="tel"
-            value={storeForm.tel ?? ""}
+            value={form.tel ?? ""}
             onChange={(e) => handleChange("tel", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                        outline-none placeholder:text-gray-400
@@ -195,7 +196,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="fax"
             name="fax"
             type="tel"
-            value={storeForm.fax ?? ""}
+            value={form.fax ?? ""}
             onChange={(e) => handleChange("fax", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                        outline-none placeholder:text-gray-400
@@ -218,7 +219,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             id="lead_source_id"
             name="lead_source_id"
             required
-            value={storeForm.lead_source_id}
+            value={form.lead_source_id}
             onChange={(e) => handleChange("lead_source_id", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-2 text-sm
                        outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
@@ -244,7 +245,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               name="is_active"
               type="checkbox"
               defaultChecked
-              checked={storeForm.is_active ?? true}
+              checked={form.is_active ?? true}
               onChange={(e) => handleChange("is_active", e.target.checked)}
               className="h-4 w-4 accent-blue-600"
             />
@@ -268,7 +269,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             <select
               id="payment_type"
               name="payment_type"
-              value={storeForm.payment_type ?? ""}
+              value={form.payment_type ?? ""}
               onChange={(e) =>
                 handleChange(
                   "payment_type",
@@ -286,7 +287,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               ))}
             </select>
           </div>
-          {storeForm.payment_type === "closing" && (
+          {form.payment_type === "closing" && (
             <>
               <div className="flex flex-col">
                 <label htmlFor="payment_closing_day" className="mb-1 text-xs text-gray-600">
@@ -295,7 +296,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
                 <select
                   id="payment_closing_day"
                   name="payment_closing_day"
-                  value={storeForm.payment_closing_day ?? ""}
+                  value={form.payment_closing_day ?? ""}
                   onChange={(e) => handleChange("payment_closing_day", e.target.value)}
                   className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
                 >
@@ -315,7 +316,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
                 <select
                   id="payment_month"
                   name="payment_month"
-                  value={storeForm.payment_month ?? ""}
+                  value={form.payment_month ?? ""}
                   onChange={(e) => handleChange("payment_month", e.target.value)}
                   className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
                 >
@@ -335,7 +336,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
                 <select
                   id="payment_day"
                   name="payment_day"
-                  value={storeForm.payment_day ?? ""}
+                  value={form.payment_day ?? ""}
                   onChange={(e) => handleChange("payment_day", e.target.value)}
                   className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
                 >
@@ -349,7 +350,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               </div>
             </>
           )}
-          {storeForm.payment_type === "each_time" && (
+          {form.payment_type === "each_time" && (
             <div className="flex flex-col">
               <label htmlFor="payment_due_type" className="mb-1 text-xs text-gray-600">
                 期限
@@ -357,7 +358,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               <select
                 id="payment_due_type"
                 name="payment_due_type"
-                value={storeForm.payment_due_type ?? ""}
+                value={form.payment_due_type ?? ""}
                 onChange={(e) => handleChange("payment_due_type", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
               >
@@ -400,7 +401,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
             <select
               id="billing_type"
               name="billing_type"
-              value={storeForm.billing_type ?? ""}
+              value={form.billing_type ?? ""}
               onChange={(e) =>
                 handleChange(
                   "billing_type",
@@ -417,7 +418,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               ))}
             </select>
           </div>
-          {storeForm.billing_type === "closing" && (
+          {form.billing_type === "closing" && (
             <>
               <div className="flex flex-col">
                 <label htmlFor="billing_closing_day" className="mb-1 text-xs text-gray-600">
@@ -426,7 +427,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
                 <select
                   id="billing_closing_day"
                   name="billing_closing_day"
-                  value={storeForm.billing_closing_day ?? ""}
+                  value={form.billing_closing_day ?? ""}
                   onChange={(e) => handleChange("billing_closing_day", e.target.value)}
                   className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
                 >
@@ -446,7 +447,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
                 <select
                   id="billing_payment_month"
                   name="billing_payment_month"
-                  value={storeForm.billing_payment_month ?? ""}
+                  value={form.billing_payment_month ?? ""}
                   onChange={(e) => handleChange("billing_payment_month", e.target.value)}
                   className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
                 >
@@ -466,7 +467,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
                 <select
                   id="billing_payment_day"
                   name="billing_payment_day"
-                  value={storeForm.billing_payment_day ?? ""}
+                  value={form.billing_payment_day ?? ""}
                   onChange={(e) => handleChange("billing_payment_day", e.target.value)}
                   className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
                 >
@@ -480,7 +481,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               </div>
             </>
           )}
-          {storeForm.billing_type === "each_time" && (
+          {form.billing_type === "each_time" && (
             <div className="flex flex-col">
               <label htmlFor="billing_due_type" className="mb-1 text-xs text-gray-600">
                 期限
@@ -488,7 +489,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
               <select
                 id="billing_due_type"
                 name="billing_due_type"
-                value={storeForm.billing_due_type ?? ""}
+                value={form.billing_due_type ?? ""}
                 onChange={(e) => handleChange("billing_due_type", e.target.value)}
                 className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
               >
@@ -528,7 +529,7 @@ export function BasicInfo({ users, leadSources, storeForm, handleChange, errors 
           name="remarks"
           rows={3}
           maxLength={1000}
-          value={storeForm.remarks ?? ""}
+          value={form.remarks ?? ""}
           onChange={(e) => handleChange("remarks", e.target.value)}
           className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
                      outline-none placeholder:text-gray-400

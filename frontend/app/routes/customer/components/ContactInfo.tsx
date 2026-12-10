@@ -1,8 +1,9 @@
 import { type CustomerStoreRequest } from "~/api/salesManagementSystem";
-import type { ValidationErrors, CustomerForm } from "../useCustomerCreate.ts";
+import type { ValidationErrors, CustomerCreateForm } from "../useCustomerCreate.ts";
+import type { CustomerEditForm } from "../useCustomerEdit";
 
 type BasicInfoProps = {
-  storeForm: CustomerForm;
+  form: CustomerCreateForm | CustomerEditForm;
   handleContactChange: (
     index: number,
     key: keyof NonNullable<CustomerStoreRequest["contacts"]>[number],
@@ -14,7 +15,7 @@ type BasicInfoProps = {
 };
 
 export function ContactInfo({
-  storeForm,
+  form,
   handleContactChange,
   handleAddContact,
   handleRemoveContact,
@@ -39,7 +40,7 @@ export function ContactInfo({
         <div className="mt-1 text-sm text-red-500">{errors.contacts[0]}</div>
       )}
 
-      {storeForm.contacts?.map((contact, index) => (
+      {form.contacts?.map((contact, index) => (
         <div
           key={contact.clientId}
           className="flex flex-col gap-4 rounded-md border border-gray-200 bg-gray-50 p-4"
