@@ -523,7 +523,22 @@
                 },
                 "responses": {
                     "200": {
-                        "description": ""
+                        "description": "`CustomerResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CustomerResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
@@ -533,9 +548,6 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
-                    },
-                    "403": {
-                        "$ref": "#/components/responses/AuthorizationException"
                     }
                 }
             },
@@ -2233,6 +2245,14 @@
                         "items": {
                             "type": "object",
                             "properties": {
+                                "id": {
+                                    "type": [
+                                        "integer",
+                                        "null"
+                                    ],
+                                    "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005ID\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u53d6\u5f15\u5148\u62c5\u5f53\u8005\u3092\u66f4\u65b0\u3059\u308b\u5834\u5408\u306f\u3001\u767b\u9332\u6e08\u307f\u306eID\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u65b0\u3057\u304f\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u3092\u8ffd\u52a0\u3059\u308b\u5834\u5408\u306f\u3001ID\u3092\u7701\u7565\u3059\u308b\u304bnull\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+                                    "example": 1
+                                },
                                 "name": {
                                     "type": "string",
                                     "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u6c0f\u540d\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u6c0f\u540d\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u3059\u3079\u3066\u306e\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u3067\u6c0f\u540d\u306e\u5165\u529b\u304c\u5fc5\u9808\u3067\u3059\u3002\n\u6700\u5927255\u6587\u5b57\u307e\u3067\u5165\u529b\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u7530\u4e2d\u592a\u90ce\n- \u5c71\u7530\u82b1\u5b50",
@@ -2325,6 +2345,14 @@
                         "items": {
                             "type": "object",
                             "properties": {
+                                "id": {
+                                    "type": [
+                                        "integer",
+                                        "null"
+                                    ],
+                                    "description": "\u914d\u9001\u5148ID\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u914d\u9001\u60c5\u5831\u3092\u66f4\u65b0\u3059\u308b\u5834\u5408\u306f\u3001\u767b\u9332\u6e08\u307f\u306eID\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u65b0\u3057\u304f\u914d\u9001\u60c5\u5831\u3092\u8ffd\u52a0\u3059\u308b\u5834\u5408\u306f\u3001ID\u3092\u7701\u7565\u3059\u308b\u304bnull\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+                                    "example": 1
+                                },
                                 "name": {
                                     "type": "string",
                                     "description": "\u914d\u9001\u60c5\u5831\u306e\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u914d\u9001\u60c5\u5831\u3092\u767b\u9332\u3059\u308b\u5834\u5408\u306f\u3001\u3059\u3079\u3066\u306e\u51fa\u8377\u5143\u540d\u307e\u305f\u306f\u7d0d\u54c1\u5148\u540d\u306e\u5165\u529b\u304c\u5fc5\u9808\u3067\u3059\u3002\n\u6700\u5927255\u6587\u5b57\u307e\u3067\u5165\u529b\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u7530\u4e2d\u91d1\u5c5e\u682a\u5f0f\u4f1a\u793e \u5927\u962a\u5de5\u5834\n- \u682a\u5f0f\u4f1a\u793e\u7530\u4e2d\u5546\u4e8b \u6771\u4eac\u55b6\u696d\u6240",
@@ -2854,25 +2882,6 @@
                             "required": [
                                 "message",
                                 "errors"
-                            ]
-                        }
-                    }
-                }
-            },
-            "AuthorizationException": {
-                "description": "Authorization error",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Error overview."
-                                }
-                            },
-                            "required": [
-                                "message"
                             ]
                         }
                     }

@@ -538,6 +538,12 @@ export interface CustomerStoreRequest {
 
 export type CustomerUpdateRequestContactsItem = {
   /**
+     * 取引先担当者IDを指定します。 取引先担当者を更新する場合は、登録済みのIDを指定してください。
+     * 新しく取引先担当者を追加する場合は、IDを省略するかnullを指定してください。
+     * @nullable
+     */
+  id?: number | null;
+  /**
      * 取引先担当者の氏名を指定します。 新規登録する取引先に紐づく各取引先担当者の氏名を指定してください。
      * すべての取引先担当者で氏名の入力が必須です。
      * 最大255文字まで入力できます。
@@ -635,6 +641,12 @@ export type CustomerUpdateRequestContactsItem = {
 };
 
 export type CustomerUpdateRequestDeliveriesItem = {
+  /**
+     * 配送先IDを指定します。 配送情報を更新する場合は、登録済みのIDを指定してください。
+     * 新しく配送情報を追加する場合は、IDを省略するかnullを指定してください。
+     * @nullable
+     */
+  id?: number | null;
   /**
      * 配送情報の出荷元名または納品先名を指定します。 新規登録する取引先に紐づく各出荷元名または納品先名を指定してください。
      * 配送情報を登録する場合は、すべての出荷元名または納品先名の入力が必須です。
@@ -1197,11 +1209,6 @@ export type ValidationExceptionResponse = {
   errors: ValidationExceptionResponseErrors;
 };
 
-export type AuthorizationExceptionResponse = {
-  /** Error overview. */
-  message: string;
-};
-
 export type AuthenticationExceptionResponse = {
   /** Error overview. */
   message: string;
@@ -1379,6 +1386,10 @@ export type CustomerStore201 = {
 };
 
 export type CustomerShow200 = {
+  data: CustomerResource;
+};
+
+export type CustomerUpdate200 = {
   data: CustomerResource;
 };
 
@@ -1622,7 +1633,7 @@ export const customerUpdate = (
     customer: number,
     customerUpdateRequest: CustomerUpdateRequest,
  ) => {
-      return customInstance<void>(
+      return customInstance<CustomerUpdate200>(
       {url: `/customer/${customer}`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: customerUpdateRequest
