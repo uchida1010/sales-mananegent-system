@@ -1,8 +1,6 @@
 import "../../app.css";
 import { DoubleNavbar } from "../../components/DoubleNavbar";
 import { userIndex, leadSourcesIndex, customerShow } from "~/api/salesManagementSystem";
-import Axios from "axios";
-import { redirect } from "react-router";
 import { BasicInfo } from "./components/BasicInfo";
 import { ContactInfo } from "./components/ContactInfo";
 import { DeliveryInfo } from "./components/DeliveryInfo";
@@ -47,6 +45,7 @@ export default function CustomerCreate({
     handleAddDelivery,
     handleRemoveDelivery,
     isSubmitting,
+    handleDelete,
   } = useCustomerEdit(customer.id);
 
   return (
@@ -55,8 +54,17 @@ export default function CustomerCreate({
         <DoubleNavbar />
 
         <main className="flex-1 p-6">
-          <h1 className="font-bold">取引先編集</h1>
+          <div className="flex items-center justify-between">
+            <h1 className="font-bold">取引先編集</h1>
 
+            <button
+              type="button"
+              onClick={handleDelete}
+              className="rounded-md px-3 py-1 text-sm text-red-600 transition hover:bg-red-50"
+            >
+              削除
+            </button>
+          </div>
           <div className="mt-2 flex gap-4">
             <form
               className="mt-2 flex w-full max-w-4xl flex-col gap-4"

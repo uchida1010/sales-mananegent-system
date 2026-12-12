@@ -6,6 +6,7 @@ import {
   type CustomerUpdateRequestContactsItem,
   type CustomerUpdateRequestDeliveriesItem,
   customerShow,
+  customerDestroy,
 } from "~/api/salesManagementSystem";
 import { useNavigate } from "react-router";
 import Axios from "axios";
@@ -336,6 +337,29 @@ export const useCustomerEdit = (customerId: number) => {
     fetchCustomer();
   }, [customerId]);
 
+  const handleDelete = async () => {
+    if (!customerId) {
+      return;
+    }
+
+    const confirmed = window.confirm("本当に取引先を削除しますか？");
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      await customerDestroy(customerId);
+
+      navigate("/customer");
+    } catch (err) {
+      if (Axios.isAxiosError(err) && err.response?.status === 401) {
+        return;
+      }
+      setError("取引先の削除に失敗しました");
+    }
+  };
+
   return {
     updateForm,
     handleChange,
@@ -349,5 +373,6 @@ export const useCustomerEdit = (customerId: number) => {
     handleAddDelivery,
     handleRemoveDelivery,
     isSubmitting,
+    handleDelete,
   };
 };
