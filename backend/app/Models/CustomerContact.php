@@ -17,6 +17,7 @@ class CustomerContact extends Model
      */
     protected $fillable = [
         'name',
+        'name_kana',
         'tel',
         'mobile',
         'email',

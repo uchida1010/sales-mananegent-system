@@ -88,6 +88,30 @@ export function ContactInfo({
             </div>
 
             <div className="flex flex-col">
+              <label htmlFor={`contact-name_kana-${index}`} className="mb-1 text-gray-600">
+                <div className="text-sm font-medium">よみがな</div>
+              </label>
+
+              <input
+                id={`contact-name_kana-${index}`}
+                name="contacts[${index}][name_kana]"
+                type="text"
+                maxLength={255}
+                value={contact.name_kana ?? ""}
+                onChange={(e) => handleContactChange(index, "name_kana", e.target.value)}
+                className="w-full rounded-md border border-gray-300 bg-white px-2 py-1 text-sm
+                     outline-none placeholder:text-gray-400
+                     focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              />
+
+              {errors[`contacts.${index}.name_kana`]?.[0] && (
+                <div className="mt-1 text-sm text-red-500">
+                  {errors[`contacts.${index}.name_kana`]?.[0]}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-col">
               <label htmlFor={`contact-position-${index}`} className="mb-1 text-gray-600">
                 <div className="text-sm font-medium">役職</div>
               </label>

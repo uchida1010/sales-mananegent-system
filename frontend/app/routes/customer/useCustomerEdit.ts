@@ -89,6 +89,7 @@ export const useCustomerEdit = (customerId: number) => {
       {
         clientId: crypto.randomUUID(),
         name: "",
+        name_kana: "",
         tel: "",
         mobile: "",
         email: "",
@@ -111,6 +112,7 @@ export const useCustomerEdit = (customerId: number) => {
         {
           clientId: crypto.randomUUID(),
           name: "",
+          name_kana: "",
           tel: "",
           mobile: "",
           email: "",

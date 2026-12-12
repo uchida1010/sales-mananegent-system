@@ -38,6 +38,15 @@ class CustomerContactResource extends JsonResource
             'name' => $this->name,
 
             /**
+             * 取引先の担当者名(よみがな)
+             *
+             * 画面上に表示する取引先の担当者(よみがな)です。
+             *
+             * @example たなかたろう
+             */
+            'name_kana' => $this->name_kana,
+
+            /**
              * 取引先担当者の電話番号(代表)
              *
              * 画面上に表示する取引先担当者の電話番号(代表)です。

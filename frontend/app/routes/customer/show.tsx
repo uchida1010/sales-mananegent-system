@@ -345,6 +345,16 @@ export default function CustomerShow({
 
                       <div className="flex flex-col">
                         <div className="mb-1 text-gray-600">
+                          <div className="text-sm font-medium">よみがな</div>
+                        </div>
+
+                        <div className="min-h-7 px-2 py-1 text-sm whitespace-pre-wrap break-words">
+                          {contact.name_kana ?? ""}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col">
+                        <div className="mb-1 text-gray-600">
                           <div className="text-sm font-medium">役職</div>
                         </div>
 

@@ -417,6 +417,21 @@ class CustomerUpdateRequest extends FormRequest
             'contacts.*.name' => ['required', 'string', 'max:255'],
 
             /**
+             * 取引先担当者のよみがなを指定します。
+             *
+             * 新規登録する取引先に紐づく各取引先担当者のよみがなを指定してください。
+             * 最大255文字まで入力できます。
+             * 必要がない場合は省略できます。
+             *
+             * 入力例：
+             * - たなかたろう
+             * - やまだはなこ
+             *
+             * @example たなかたろう
+             */
+            'contacts.*.name_kana' => ['nullable', 'string', 'max:255'],
+
+            /**
              * 取引先担当者の電話番号(代表)を指定します。
              *
              * 新規登録する取引先に紐づく各取引先担当者の電話番号(代表)を指定してください。
@@ -679,11 +694,12 @@ class CustomerUpdateRequest extends FormRequest
 
             'contacts' => '連絡先',
             'contacts.*.name' => '氏名',
+            'contacts.*.name_kana' => 'よみがな',
             'contacts.*.tel' => '連絡先電話番号',
-            'contacts.*.mobile' => '連絡先電話番号',
+            'contacts.*.mobile' => '連絡先携帯番号',
             'contacts.*.email' => '連絡先メールアドレス',
             'contacts.*.role' => '役割',
-            'contacts.*.position' => '役割',
+            'contacts.*.position' => '役職',
             'contacts.*.remarks' => '連絡先備考',
 
             'deliveries' => '配送情報',

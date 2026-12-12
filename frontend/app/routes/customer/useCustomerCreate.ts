@@ -87,6 +87,7 @@ export const useCustomerCreate = () => {
       {
         clientId: crypto.randomUUID(),
         name: "",
+        name_kana: "",
         tel: "",
         mobile: "",
         email: "",
@@ -109,6 +110,7 @@ export const useCustomerCreate = () => {
         {
           clientId: crypto.randomUUID(),
           name: "",
+          name_kana: "",
           tel: "",
           mobile: "",
           email: "",
