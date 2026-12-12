@@ -14,12 +14,14 @@ export function meta() {
 }
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
-  const customerId = Number(params.id);
-
-  const [usersResponse, leadSourcesResponse] = await Promise.all([userIndex(), leadSourcesIndex()]);
+  const [usersResponse, leadSourcesResponse, customerResponse] = await Promise.all([
+    userIndex(),
+    leadSourcesIndex(),
+    customerShow(Number(params.id)),
+  ]);
 
   return {
-    customerId,
+    customer: customerResponse.data,
     users: usersResponse.data,
     leadSources: leadSourcesResponse.data,
   };
@@ -30,7 +32,7 @@ export default function CustomerCreate({
 }: {
   loaderData: Awaited<ReturnType<typeof clientLoader>>;
 }) {
-  const { users, leadSources, customerId } = loaderData;
+  const { users, leadSources, customer } = loaderData;
 
   const {
     updateForm,
@@ -45,7 +47,7 @@ export default function CustomerCreate({
     handleAddDelivery,
     handleRemoveDelivery,
     isSubmitting,
-  } = useCustomerEdit(customerId);
+  } = useCustomerEdit(customer.id);
 
   return (
     <>

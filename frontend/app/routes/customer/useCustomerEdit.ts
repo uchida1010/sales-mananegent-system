@@ -301,6 +301,7 @@ export const useCustomerEdit = (customerId: number) => {
         billing_due_type: customer.billing_due_type,
 
         contacts: (customer.contacts ?? []).map((contact) => ({
+          id: contact.id,
           clientId: crypto.randomUUID(),
           name: contact.name,
           tel: contact.tel ?? "",
@@ -313,6 +314,7 @@ export const useCustomerEdit = (customerId: number) => {
         })),
 
         deliveries: (customer.deliveries ?? []).map((delivery) => ({
+          id: delivery.id,
           clientId: crypto.randomUUID(),
           name: delivery.name,
           contact_name: delivery.contact_name ?? "",
