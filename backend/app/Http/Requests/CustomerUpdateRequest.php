@@ -28,6 +28,8 @@ class CustomerUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $customerId = $this->route('customer')->id;
+
         return [
 
             /**
@@ -397,7 +399,7 @@ class CustomerUpdateRequest extends FormRequest
              *
              * @example 1
              */
-            'contacts.*.id' => ['nullable', 'integer'],
+            'contacts.*.id' => ['nullable', 'integer', 'distinct', Rule::exists('customer_contacts', 'id')->where('customer_id', $customerId)],
 
             /**
              * 取引先担当者の氏名を指定します。
@@ -553,7 +555,7 @@ class CustomerUpdateRequest extends FormRequest
              *
              * @example 1
              */
-            'deliveries.*.id' => ['nullable', 'integer'],
+            'deliveries.*.id' => ['nullable', 'integer', 'distinct', Rule::exists('customer_delivery_addresses', 'id')->where('customer_id', $customerId)],
 
             /**
              * 配送情報の出荷元名または納品先名を指定します。
