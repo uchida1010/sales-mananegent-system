@@ -1217,6 +1217,13 @@
                             "\u7530\u4e2d\u592a\u90ce"
                         ]
                     },
+                    "name_kana": {
+                        "type": "string",
+                        "description": "\u53d6\u5f15\u5148\u306e\u62c5\u5f53\u8005\u540d(\u3088\u307f\u304c\u306a) \u753b\u9762\u4e0a\u306b\u8868\u793a\u3059\u308b\u53d6\u5f15\u5148\u306e\u62c5\u5f53\u8005(\u3088\u307f\u304c\u306a)\u3067\u3059\u3002",
+                        "examples": [
+                            "\u305f\u306a\u304b\u305f\u308d\u3046"
+                        ]
+                    },
                     "tel": {
                         "type": [
                             "string",
@@ -1288,6 +1295,7 @@
                 "required": [
                     "id",
                     "name",
+                    "name_kana",
                     "tel",
                     "mobile",
                     "email",
@@ -1898,6 +1906,15 @@
                                     "example": "\u7530\u4e2d\u592a\u90ce",
                                     "maxLength": 255
                                 },
+                                "name_kana": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u3088\u307f\u304c\u306a\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u3088\u307f\u304c\u306a\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u6700\u5927255\u6587\u5b57\u307e\u3067\u5165\u529b\u3067\u304d\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u305f\u306a\u304b\u305f\u308d\u3046\n- \u3084\u307e\u3060\u306f\u306a\u3053",
+                                    "example": "\u305f\u306a\u304b\u305f\u308d\u3046",
+                                    "maxLength": 255
+                                },
                                 "tel": {
                                     "type": [
                                         "string",
@@ -2257,6 +2274,15 @@
                                     "type": "string",
                                     "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u6c0f\u540d\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u6c0f\u540d\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u3059\u3079\u3066\u306e\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u3067\u6c0f\u540d\u306e\u5165\u529b\u304c\u5fc5\u9808\u3067\u3059\u3002\n\u6700\u5927255\u6587\u5b57\u307e\u3067\u5165\u529b\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u7530\u4e2d\u592a\u90ce\n- \u5c71\u7530\u82b1\u5b50",
                                     "example": "\u7530\u4e2d\u592a\u90ce",
+                                    "maxLength": 255
+                                },
+                                "name_kana": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "description": "\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u3088\u307f\u304c\u306a\u3092\u6307\u5b9a\u3057\u307e\u3059\u3002 \u65b0\u898f\u767b\u9332\u3059\u308b\u53d6\u5f15\u5148\u306b\u7d10\u3065\u304f\u5404\u53d6\u5f15\u5148\u62c5\u5f53\u8005\u306e\u3088\u307f\u304c\u306a\u3092\u6307\u5b9a\u3057\u3066\u304f\u3060\u3055\u3044\u3002\n\u6700\u5927255\u6587\u5b57\u307e\u3067\u5165\u529b\u3067\u304d\u307e\u3059\u3002\n\u5fc5\u8981\u304c\u306a\u3044\u5834\u5408\u306f\u7701\u7565\u3067\u304d\u307e\u3059\u3002\n\n\u5165\u529b\u4f8b\uff1a\n- \u305f\u306a\u304b\u305f\u308d\u3046\n- \u3084\u307e\u3060\u306f\u306a\u3053",
+                                    "example": "\u305f\u306a\u304b\u305f\u308d\u3046",
                                     "maxLength": 255
                                 },
                                 "tel": {
