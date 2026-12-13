@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             UserRoleSeeder::class,
             LeadSourceSeeder::class,
             CustomerSeeder::class,
+            CustomerRelatedSeeder::class,
         ]);
     }
 }
