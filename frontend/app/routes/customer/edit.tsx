@@ -25,7 +25,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   };
 }
 
-export default function CustomerCreate({
+export default function CustomerEdit({
   loaderData,
 }: {
   loaderData: Awaited<ReturnType<typeof clientLoader>>;
@@ -46,7 +46,7 @@ export default function CustomerCreate({
     handleRemoveDelivery,
     isSubmitting,
     handleDelete,
-  } = useCustomerEdit(customer.id);
+  } = useCustomerEdit(customer);
 
   return (
     <>
@@ -59,10 +59,11 @@ export default function CustomerCreate({
 
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={handleDelete}
               className="rounded-md px-3 py-1 text-sm text-red-600 transition hover:bg-red-50"
             >
-              削除
+              {isSubmitting ? "削除中..." : "削除"}
             </button>
           </div>
           <div className="mt-2 flex gap-4">

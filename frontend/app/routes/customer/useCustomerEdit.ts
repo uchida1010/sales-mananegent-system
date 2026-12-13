@@ -1,12 +1,12 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 
 import {
   customerUpdate,
   type CustomerUpdateRequest,
   type CustomerUpdateRequestContactsItem,
   type CustomerUpdateRequestDeliveriesItem,
-  customerShow,
   customerDestroy,
+  type CustomerResource,
 } from "~/api/salesManagementSystem";
 import { useNavigate } from "react-router";
 import Axios from "axios";
@@ -60,47 +60,55 @@ export type ValidationErrorResponse = {
   errors: ValidationErrors;
 };
 
-export const useCustomerEdit = (customerId: number) => {
-  const [updateForm, setUpdateForm] = useState<CustomerEditForm>({
-    name: "",
-    name_kana: "",
-    short_name: "",
-    address: "",
-    tel: "",
-    fax: "",
-    person_in_charge_id: null,
-    lead_source_id: 1,
-    is_active: true,
-    remarks: "",
+export const useCustomerEdit = (customer: CustomerResource) => {
+  const [updateForm, setUpdateForm] = useState<CustomerEditForm>(() => ({
+    name: customer.name,
+    name_kana: customer.name_kana ?? "",
+    short_name: customer.short_name ?? "",
+    address: customer.address ?? "",
+    tel: customer.tel ?? "",
+    fax: customer.fax ?? "",
+    person_in_charge_id: customer.person_in_charge?.id ?? null,
+    lead_source_id: customer.lead_source!.id,
+    is_active: Boolean(customer.is_active),
+    remarks: customer.remarks ?? "",
 
-    payment_type: null,
-    payment_closing_day: null,
-    payment_month: null,
-    payment_day: null,
-    payment_due_type: null,
+    payment_type: customer.payment_type,
+    payment_closing_day: customer.payment_closing_day,
+    payment_month: customer.payment_month,
+    payment_day: customer.payment_day,
+    payment_due_type: customer.payment_due_type,
 
-    billing_type: null,
-    billing_closing_day: null,
-    billing_payment_month: null,
-    billing_payment_day: null,
-    billing_due_type: null,
+    billing_type: customer.billing_type,
+    billing_closing_day: customer.billing_closing_day,
+    billing_payment_month: customer.billing_payment_month,
+    billing_payment_day: customer.billing_payment_day,
+    billing_due_type: customer.billing_due_type,
 
-    contacts: [
-      {
-        clientId: crypto.randomUUID(),
-        name: "",
-        name_kana: "",
-        tel: "",
-        mobile: "",
-        email: "",
-        role: "",
-        position: "",
-        is_active: true,
-        remarks: "",
-      },
-    ],
-    deliveries: [],
-  });
+    contacts: (customer.contacts ?? []).map((contact) => ({
+      id: contact.id,
+      clientId: crypto.randomUUID(),
+      name: contact.name,
+      name_kana: contact.name_kana ?? "",
+      tel: contact.tel ?? "",
+      mobile: contact.mobile ?? "",
+      email: contact.email ?? "",
+      role: contact.role ?? "",
+      position: contact.position ?? "",
+      is_active: Boolean(contact.is_active),
+      remarks: contact.remarks ?? "",
+    })),
+
+    deliveries: (customer.deliveries ?? []).map((delivery) => ({
+      id: delivery.id,
+      clientId: crypto.randomUUID(),
+      name: delivery.name,
+      contact_name: delivery.contact_name ?? "",
+      address: delivery.address ?? "",
+      tel: delivery.tel ?? "",
+      remarks: delivery.remarks ?? "",
+    })),
+  }));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isSubmittingRef = useRef(false);
 
@@ -237,7 +245,7 @@ export const useCustomerEdit = (customerId: number) => {
     setErrors({});
 
     try {
-      await customerUpdate(customerId, {
+      await customerUpdate(customer.id, {
         ...updateForm,
         contacts: updateForm.contacts.map(({ clientId, ...contact }) => contact),
         deliveries: updateForm.deliveries.map(({ clientId, ...delivery }) => delivery),
@@ -261,88 +269,20 @@ export const useCustomerEdit = (customerId: number) => {
     }
   };
 
-  const fetchCustomer = async () => {
-    setError("");
-
-    if (!Number.isInteger(customerId) || customerId <= 0) {
-      return;
-    }
-
-    try {
-      const response = await customerShow(customerId);
-      const customer = response.data;
-
-      const leadSourceId = customer.lead_source?.id;
-
-      if (leadSourceId == null) {
-        setError("リード獲得元が取得できませんでした");
-        return;
-      }
-
-      setUpdateForm({
-        name: customer.name,
-        name_kana: customer.name_kana ?? "",
-        short_name: customer.short_name ?? "",
-        address: customer.address ?? "",
-        tel: customer.tel ?? "",
-        fax: customer.fax ?? "",
-        person_in_charge_id: customer.person_in_charge?.id ?? null,
-        lead_source_id: leadSourceId,
-        is_active: Boolean(customer.is_active),
-        remarks: customer.remarks ?? "",
-
-        payment_type: customer.payment_type,
-        payment_closing_day: customer.payment_closing_day,
-        payment_month: customer.payment_month,
-        payment_day: customer.payment_day,
-        payment_due_type: customer.payment_due_type,
-
-        billing_type: customer.billing_type,
-        billing_closing_day: customer.billing_closing_day,
-        billing_payment_month: customer.billing_payment_month,
-        billing_payment_day: customer.billing_payment_day,
-        billing_due_type: customer.billing_due_type,
-
-        contacts: (customer.contacts ?? []).map((contact) => ({
-          id: contact.id,
-          clientId: crypto.randomUUID(),
-          name: contact.name,
-          tel: contact.tel ?? "",
-          mobile: contact.mobile ?? "",
-          email: contact.email ?? "",
-          role: contact.role ?? "",
-          position: contact.position ?? "",
-          is_active: Boolean(contact.is_active),
-          remarks: contact.remarks ?? "",
-        })),
-
-        deliveries: (customer.deliveries ?? []).map((delivery) => ({
-          id: delivery.id,
-          clientId: crypto.randomUUID(),
-          name: delivery.name,
-          contact_name: delivery.contact_name ?? "",
-          address: delivery.address ?? "",
-          tel: delivery.tel ?? "",
-          remarks: delivery.remarks ?? "",
-        })),
-      });
-    } catch (err) {
-      if (Axios.isAxiosError(err) && err.response?.status === 401) {
-        return;
-      }
-
-      setError("取引先情報の取得に失敗しました");
-    }
-  };
-
-  useEffect(() => {
-    fetchCustomer();
-  }, [customerId]);
-
   const handleDelete = async () => {
-    if (!customerId) {
+    if (!customer.id) {
       return;
     }
+
+    if (isSubmittingRef.current) {
+      return;
+    }
+
+    isSubmittingRef.current = true;
+
+    setIsSubmitting(true);
+
+    setError("");
 
     const confirmed = window.confirm("本当に取引先を削除しますか？");
 
@@ -351,10 +291,13 @@ export const useCustomerEdit = (customerId: number) => {
     }
 
     try {
-      await customerDestroy(customerId);
+      await customerDestroy(customer.id);
 
       navigate("/customer");
     } catch (err) {
+      setIsSubmitting(false);
+      isSubmittingRef.current = false;
+
       if (Axios.isAxiosError(err) && err.response?.status === 401) {
         return;
       }
