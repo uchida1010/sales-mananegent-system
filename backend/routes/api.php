@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomerContactController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\LeadSourceController;
 use App\Http\Controllers\MeController;
@@ -15,4 +16,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('roles', RoleController::class);
     Route::apiResource('customer', CustomerController::class);
     Route::apiResource('lead-sources', LeadSourceController::class);
+    Route::apiResource('customer-contact', CustomerContactController::class);
 });

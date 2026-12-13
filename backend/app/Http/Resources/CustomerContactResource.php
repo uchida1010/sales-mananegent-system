@@ -113,6 +113,22 @@ class CustomerContactResource extends JsonResource
              */
             'remarks' => $this->remarks,
 
+            /**
+             * 所属取引先
+             *
+             * 取引先担当者が所属する取引先情報です。
+             * 所属取引先のIDと取引先名を取得します。
+             *
+             * - id：所属取引先を一意で識別する番号です。
+             * - name：画面上に表示する所属取引先名です。
+             *
+             * @example {"id": 1, "name": "株式会社田中商事"}
+             */
+            'customer' => $this->whenLoaded('customer', fn () => [
+                'id' => $this->customer->id,
+                'name' => $this->customer->name,
+            ]),
+
         ];
     }
 }

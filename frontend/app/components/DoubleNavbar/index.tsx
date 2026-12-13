@@ -32,7 +32,7 @@ const linksMockdata = [
   { label: "ダッシュボード", to: "/dashboard" },
   { label: "ユーザー", to: "/user" },
   { label: "取引先", to: "/customer" },
-  { label: "連絡先", to: "/contact" },
+  { label: "連絡先", to: "/customer-contact" },
   { label: "受注", to: "/order" },
   { label: "発注", to: "/purchase" },
   { label: "商品", to: "/product" },
