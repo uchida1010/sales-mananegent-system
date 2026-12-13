@@ -115,6 +115,7 @@ class CustomerService
      *     contacts?: array<int, array{
      *         id?: int|null,
      *         name: string,
+     *         name_kana: string|null,
      *         tel?: string|null,
      *         mobile?: string|null,
      *         email?: string|null,

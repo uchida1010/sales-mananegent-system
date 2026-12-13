@@ -20,7 +20,7 @@ return new class extends Migration
                 ->comment('取引先ID');
 
             $table->string('name')->comment('名前');
-            $table->string('name_kana')->comment('よみがな');
+            $table->string('name_kana')->nullable()->comment('よみがな');
             $table->string('tel', 50)->nullable()->comment('TEL');
             $table->string('mobile', 50)->nullable()->comment('携帯');
             $table->string('email')->nullable()->comment('E-mail');
