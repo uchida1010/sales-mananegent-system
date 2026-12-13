@@ -16,6 +16,18 @@ export const ClosingDay = {
   end_of_month: 'end_of_month',
 } as const;
 
+/**
+ * 所属取引先 取引先担当者が所属する取引先情報です。
+ * 所属取引先のIDと取引先名を取得します。
+ *
+ * - id：所属取引先を一意で識別する番号です。
+ * - name：画面上に表示する所属取引先名です。
+ */
+export type CustomerContactResourceCustomer = {
+  id: number;
+  name: string;
+};
+
 export interface CustomerContactResource {
   /** 取引先担当者ID システム内で取引先担当者を一意で識別する番号です。 */
   id: number;
@@ -64,6 +76,124 @@ export interface CustomerContactResource {
      * @nullable
      */
   remarks: string | null;
+  /**
+     * 所属取引先 取引先担当者が所属する取引先情報です。
+     * 所属取引先のIDと取引先名を取得します。
+     *
+     * - id：所属取引先を一意で識別する番号です。
+     * - name：画面上に表示する所属取引先名です。
+     */
+  customer?: CustomerContactResourceCustomer;
+}
+
+export interface CustomerContactStoreRequest {
+  /**
+     * 担当者の氏名を指定します。 新規登録する担当者の氏名を指定してください。
+     * すべての担当者で氏名の入力が必須です。
+     * 最大255文字まで入力できます。
+     *
+     * 入力例：
+     * - 田中太郎
+     * - 山田花子
+     * @maxLength 255
+     */
+  name: string;
+  /**
+     * 担当者のよみがなを指定します。 新規登録する担当者のよみがなを指定してください。
+     * 最大255文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - たなかたろう
+     * - やまだはなこ
+     * @maxLength 255
+     * @nullable
+     */
+  name_kana?: string | null;
+  /**
+     * 担当者の電話番号(代表)を指定します。 新規登録する担当者の電話番号(代表)を指定してください。
+     * ハイフンを含む電話番号も入力できます。
+     * 最大20文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - 123-456-7890
+     * - 1234567890
+     * @maxLength 20
+     * @nullable
+     */
+  tel?: string | null;
+  /**
+     * 担当者の携帯番号を指定します。 新規登録する担当者の携帯番号を指定してください。
+     * ハイフンを含む電話番号も入力できます。
+     * 最大20文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - 090-1234-5678
+     * - 080-1234-5678
+     * @maxLength 20
+     * @nullable
+     */
+  mobile?: string | null;
+  /**
+     * 担当者のメールアドレスを指定します。 新規登録する担当者のメールアドレスを指定してください。
+     * 有効なメールアドレス形式で入力してください。
+     * 最大255文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - tanaka@example.com
+     * - yamada@example.com
+     * @maxLength 255
+     * @nullable
+     */
+  email?: string | null;
+  /**
+     * 担当者の役割を指定します。 新規登録する担当者の役割を指定してください。
+     * 最大255文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - メイン担当者
+     * - 経理担当者
+     * @maxLength 255
+     * @nullable
+     */
+  role?: string | null;
+  /**
+     * 担当者の役職を指定します。 新規登録する担当者の役職を指定してください。
+     * 最大255文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - 営業部長
+     * - 代表取締役
+     * @maxLength 255
+     * @nullable
+     */
+  position?: string | null;
+  /**
+     * 担当者の有効状態を指定します。 新規登録する担当者の有効状態を指定してください。
+     * trueの場合は有効、falseの場合は無効として扱います。
+     * 必要がない場合は省略でき、省略時はtrue（有効）として登録します。
+     *
+     * 入力例：
+     * - true（有効）
+     * - false（無効）
+     */
+  is_active?: boolean;
+  /**
+     * 担当者の備考を指定します。 新規登録する担当者の補足情報や注意事項を指定してください。
+     * 最大1000文字まで入力できます。
+     * 必要がない場合は省略できます。
+     *
+     * 入力例：
+     * - 連絡は基本的にメールで対応する
+     * @maxLength 1000
+     * @nullable
+     */
+  remarks?: string | null;
 }
 
 export interface CustomerDeliveryAddressResource {
@@ -561,7 +691,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   id?: number | null;
   /**
-     * 取引先担当者の氏名を指定します。 新規登録する取引先に紐づく各取引先担当者の氏名を指定してください。
+     * 取引先担当者の氏名を指定します。 更新する取引先に紐づく各取引先担当者の氏名を指定してください。
      * すべての取引先担当者で氏名の入力が必須です。
      * 最大255文字まで入力できます。
      *
@@ -572,7 +702,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   name: string;
   /**
-     * 取引先担当者のよみがなを指定します。 新規登録する取引先に紐づく各取引先担当者のよみがなを指定してください。
+     * 取引先担当者のよみがなを指定します。 更新する取引先に紐づく各取引先担当者のよみがなを指定してください。
      * 最大255文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -584,7 +714,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   name_kana?: string | null;
   /**
-     * 取引先担当者の電話番号(代表)を指定します。 新規登録する取引先に紐づく各取引先担当者の電話番号(代表)を指定してください。
+     * 取引先担当者の電話番号(代表)を指定します。 更新する取引先に紐づく各取引先担当者の電話番号(代表)を指定してください。
      * ハイフンを含む電話番号も入力できます。
      * 最大20文字まで入力できます。
      * 必要がない場合は省略できます。
@@ -597,7 +727,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   tel?: string | null;
   /**
-     * 取引先担当者の携帯電話番号を指定します。 新規登録する取引先に紐づく各取引先担当者の携帯電話番号を指定してください。
+     * 取引先担当者の携帯電話番号を指定します。 更新する取引先に紐づく各取引先担当者の携帯電話番号を指定してください。
      * ハイフンを含む携帯電話番号も入力できます。
      * 最大20文字まで入力できます。
      * 必要がない場合は省略できます。
@@ -610,7 +740,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   mobile?: string | null;
   /**
-     * 取引先担当者のメールアドレスを指定します。 新規登録する取引先に紐づく各取引先担当者のメールアドレスを指定してください。
+     * 取引先担当者のメールアドレスを指定します。 更新する取引先に紐づく各取引先担当者のメールアドレスを指定してください。
      * 有効なメールアドレス形式で入力してください。
      * 最大255文字まで入力できます。
      * 必要がない場合は省略できます。
@@ -623,7 +753,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   email?: string | null;
   /**
-     * 取引先担当者の役割を指定します。 新規登録する取引先に紐づく各取引先担当者の役割を指定してください。
+     * 取引先担当者の役割を指定します。 更新する取引先に紐づく各取引先担当者の役割を指定してください。
      * 最大255文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -635,7 +765,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   role?: string | null;
   /**
-     * 取引先担当者の役職を指定します。 新規登録する取引先に紐づく各取引先担当者の役職を指定してください。
+     * 取引先担当者の役職を指定します。 更新する取引先に紐づく各取引先担当者の役職を指定してください。
      * 最大255文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -647,7 +777,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   position?: string | null;
   /**
-     * 取引先担当者の有効状態を指定します。 新規登録する取引先に紐づく各取引先担当者の有効状態を指定してください。
+     * 取引先担当者の有効状態を指定します。 更新する取引先に紐づく各取引先担当者の有効状態を指定してください。
      * trueの場合は有効、falseの場合は無効として扱います。
      * 必要がない場合は省略でき、省略時はtrue（有効）として登録します。
      *
@@ -657,7 +787,7 @@ export type CustomerUpdateRequestContactsItem = {
      */
   is_active?: boolean;
   /**
-     * 取引先担当者の備考を指定します。 新規登録する取引先に紐づく各取引先担当者の補足情報や注意事項を指定してください。
+     * 取引先担当者の備考を指定します。 更新する取引先に紐づく各取引先担当者の補足情報や注意事項を指定してください。
      * 最大1000文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -677,7 +807,7 @@ export type CustomerUpdateRequestDeliveriesItem = {
      */
   id?: number | null;
   /**
-     * 配送情報の出荷元名または納品先名を指定します。 新規登録する取引先に紐づく各出荷元名または納品先名を指定してください。
+     * 配送情報の出荷元名または納品先名を指定します。 更新する取引先に紐づく各出荷元名または納品先名を指定してください。
      * 配送情報を登録する場合は、すべての出荷元名または納品先名の入力が必須です。
      * 最大255文字まで入力できます。
      *
@@ -688,7 +818,7 @@ export type CustomerUpdateRequestDeliveriesItem = {
      */
   name: string;
   /**
-     * 出荷元または納品先の担当者名を指定します。 新規登録する取引先に紐づく各配送先の担当者名を指定してください。
+     * 出荷元または納品先の担当者名を指定します。 更新する取引先に紐づく各配送先の担当者名を指定してください。
      * 最大255文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -700,7 +830,7 @@ export type CustomerUpdateRequestDeliveriesItem = {
      */
   contact_name?: string | null;
   /**
-     * 出荷元または納品先の住所を指定します。 新規登録する取引先に紐づく各出荷元または納品先の住所を指定してください。
+     * 出荷元または納品先の住所を指定します。 更新する取引先に紐づく各出荷元または納品先の住所を指定してください。
      * 配送情報を登録する場合は、すべての出荷元または納品先で住所の入力が必須です。
      * 最大255文字まで入力できます。
      *
@@ -712,7 +842,7 @@ export type CustomerUpdateRequestDeliveriesItem = {
      */
   address: string;
   /**
-     * 出荷元または納品先の電話番号を指定します。 新規登録する取引先に紐づく各出荷元または納品先の電話番号を指定してください。
+     * 出荷元または納品先の電話番号を指定します。 更新する取引先に紐づく各出荷元または納品先の電話番号を指定してください。
      * ハイフンを含む電話番号も入力できます。
      * 最大20文字まで入力できます。
      * 必要がない場合は省略できます。
@@ -725,7 +855,7 @@ export type CustomerUpdateRequestDeliveriesItem = {
      */
   tel?: string | null;
   /**
-     * 出荷元または納品先の備考を指定します。 新規登録する取引先に紐づく各出荷元または納品先の補足情報や注意事項を指定してください。
+     * 出荷元または納品先の備考を指定します。 更新する取引先に紐づく各出荷元または納品先の補足情報や注意事項を指定してください。
      * 最大1000文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -740,7 +870,7 @@ export type CustomerUpdateRequestDeliveriesItem = {
 
 export interface CustomerUpdateRequest {
   /**
-     * 取引先名を指定します。 新規登録する取引先名を指定してください。
+     * 取引先名を指定します。 更新する取引先名を指定してください。
      * 取引先名の入力は必須です。
      * 最大255文字まで入力できます。
      *
@@ -751,7 +881,7 @@ export interface CustomerUpdateRequest {
      */
   name: string;
   /**
-     * 取引先名のよみがなを指定します。 新規登録する取引先名のよみがなを指定してください。
+     * 取引先名のよみがなを指定します。 更新する取引先名のよみがなを指定してください。
      * 必要がない場合は省略できます。
      * 最大255文字まで入力できます。
      *
@@ -763,7 +893,7 @@ export interface CustomerUpdateRequest {
      */
   name_kana?: string | null;
   /**
-     * 取引先名の略称を指定します。 新規登録する取引先名の略称を指定してください。
+     * 取引先名の略称を指定します。 更新する取引先名の略称を指定してください。
      * 必要がない場合は省略できます。
      * 最大255文字まで入力できます。
      *
@@ -775,7 +905,7 @@ export interface CustomerUpdateRequest {
      */
   short_name?: string | null;
   /**
-     * 住所を指定します。 新規登録する取引先名の住所を指定してください。
+     * 住所を指定します。 更新する取引先名の住所を指定してください。
      * 必要がない場合は省略できます。
      * 最大255文字まで入力できます。
      *
@@ -787,7 +917,7 @@ export interface CustomerUpdateRequest {
      */
   address?: string | null;
   /**
-     * TELを指定します。 新規登録する取引先のTELを指定してください。
+     * TELを指定します。 更新する取引先のTELを指定してください。
      * 必要がない場合は省略できます。
      * 最大20文字まで入力できます。
      *
@@ -799,7 +929,7 @@ export interface CustomerUpdateRequest {
      */
   tel?: string | null;
   /**
-     * FAXを指定します。 新規登録する取引先のFAXを指定してください。
+     * FAXを指定します。 更新する取引先のFAXを指定してください。
      * 必要がない場合は省略できます。
      * 最大20文字まで入力できます。
      *
@@ -811,7 +941,7 @@ export interface CustomerUpdateRequest {
      */
   fax?: string | null;
   /**
-     * 取引先の社内担当者を指定します。 新規登録する取引先を担当するユーザーIDを指定してください。
+     * 取引先の社内担当者を指定します。 更新する取引先を担当するユーザーIDを指定してください。
      * usersテーブルに登録されているIDのみ指定できます。
      * 必要がない場合は省略できます。
      *
@@ -822,7 +952,7 @@ export interface CustomerUpdateRequest {
      */
   person_in_charge_id?: number | null;
   /**
-     * リード獲得元を指定します。 新規登録する取引先のリード獲得元IDを指定してください。
+     * リード獲得元を指定します。 更新する取引先のリード獲得元IDを指定してください。
      * lead_sourcesテーブルに登録されているIDのみ指定できます。
      * リード獲得元の入力は必須です。
      *
@@ -832,7 +962,7 @@ export interface CustomerUpdateRequest {
      */
   lead_source_id: number;
   /**
-     * 取引先の有効・無効を指定します。 新規登録する取引先が有効か無効かを指定してください。
+     * 取引先の有効・無効を指定します。 更新する取引先が有効か無効かを指定してください。
      * 必要がない場合は省略できます。
      *
      * 入力例：
@@ -842,7 +972,7 @@ export interface CustomerUpdateRequest {
      */
   is_active?: boolean | null;
   /**
-     * 取引先の備考を指定します。 新規登録する取引先に関する補足情報や注意事項を指定してください。
+     * 取引先の備考を指定します。 更新する取引先に関する補足情報や注意事項を指定してください。
      * 最大1000文字まで入力できます。
      * 必要がない場合は省略できます。
      *
@@ -863,7 +993,7 @@ export interface CustomerUpdateRequest {
   billing_payment_day?: PaymentDay | null;
   billing_due_type?: DueType | null;
   /**
-     * 取引先の取引先担当者情報を指定します。 新規登録する取引先に紐づく取引先担当者情報を配列で指定してください。
+     * 取引先の取引先担当者情報を指定します。 更新する取引先に紐づく取引先担当者情報を配列で指定してください。
      * 取引先担当者は最低1件以上の登録が必須です。
      * 複数の取引先担当者を登録することもできます。
      *
@@ -874,7 +1004,7 @@ export interface CustomerUpdateRequest {
      */
   contacts: CustomerUpdateRequestContactsItem[];
   /**
-     * 取引先の配送情報を指定します。 新規登録する取引先に紐づく配送情報を配列で指定してください。
+     * 取引先の配送情報を指定します。 更新する取引先に紐づく配送情報を配列で指定してください。
      * 複数の配送先を登録することもできます。
      * 必要がない場合は省略できます。
      *
@@ -1422,6 +1552,140 @@ export type CustomerUpdate200 = {
   data: CustomerResource;
 };
 
+export type CustomerContactIndexParams = {
+/**
+ * 担当者名または担当者のよみがなで検索します。 部分一致検索を行います。
+ * 入力した文字列が担当者名または担当者名のよみがなに一部含まれる担当者を取得します。
+ *
+ * 検索例：
+ * - "田中" → 「田中 太郎」、「田中 次郎」
+ * - "たなか" → 「たなか たろう」、「たなか じろう」
+ */
+keyword?: string;
+/**
+ * 連絡先IDで検索します。 完全一致検索を行います。
+ * 入力した数字と一致する連絡先IDを持つ担当者を取得します。
+ *
+ * 検索例：
+ * - 1
+ * - 123
+ */
+id?: number;
+/**
+ * 所属取引先で検索します。 部分一致検索を行います。
+ * 入力した文字列が所属取引先を持つ担当者を取得します。
+ *
+ * 検索例：
+ * - "田中" → 「田中金属株式会社」「株式会社田中商事」
+ * - "たなか" → 「たなかきんぞくかぶしきかいしゃ」
+ */
+customerName?: string;
+/**
+ * メールアドレスで検索します。 部分一致検索を行います。
+ * 入力した文字列が一部に含まれるメールアドレスを持つ担当者を取得します。
+ *
+ * 検索例：
+ * - tanaka@example.com
+ * - yamada@example.com
+ */
+email?: string;
+/**
+ * TEL(代表)または携帯番号で検索します。 部分一致検索を行います。
+ * 入力した文字列が一部に含まれるTEL(代表)または携帯番号を持つ担当者を取得します。
+ *
+ * 検索例：
+ * - 123-456-7890
+ * - 1234567890
+ */
+telMobile?: string;
+/**
+ * 有効状態の担当者を指定します。 1を指定した場合は有効状態の担当者のみ取得します。
+ * 0または未指定の場合は、有効状態に関係なく取得します。
+ *
+ * API仕様上は文字列として受け取ります。
+ *
+ * 指定例：
+ * - 1
+ * - 0
+ */
+activeOnly?: string;
+/**
+ * ページ番号を指定します。 ページネーションされた一覧データの取得対象ページを指定します。
+ * 指定しない場合は1ページ目を取得します。
+ *
+ * 1ページあたりの取得件数はサーバー側で設定された件数に従います。
+ *
+ * 指定例：
+ * - 1 : 1ページ目を取得
+ * - 2 : 2ページ目を取得
+ * - 3 : 3ページ目を取得
+ *
+ * リクエスト例：
+ * - /api/customer?page=1
+ * - /api/customer?page=2
+ */
+page?: string;
+};
+
+export type CustomerContactIndex200Links = {
+  /** @nullable */
+  first: string | null;
+  /** @nullable */
+  last: string | null;
+  /** @nullable */
+  prev: string | null;
+  /** @nullable */
+  next: string | null;
+};
+
+export type CustomerContactIndex200MetaLinksItem = {
+  /** @nullable */
+  url: string | null;
+  label: string;
+  active: boolean;
+};
+
+export type CustomerContactIndex200Meta = {
+  /** @minimum 1 */
+  current_page: number;
+  /**
+     * @minimum 1
+     * @nullable
+     */
+  from: number | null;
+  /** @minimum 1 */
+  last_page: number;
+  /** Generated paginator links. */
+  links: CustomerContactIndex200MetaLinksItem[];
+  /**
+     * Base path for paginator generated URLs.
+     * @nullable
+     */
+  path: string | null;
+  /**
+     * Number of items shown per page.
+     * @minimum 0
+     */
+  per_page: number;
+  /**
+     * Number of the last item in the slice.
+     * @minimum 1
+     * @nullable
+     */
+  to: number | null;
+  /**
+     * Total number of items being paginated.
+     * @minimum 0
+     */
+  total: number;
+};
+
+export type CustomerContactIndex200 = {
+  data: CustomerContactResource[];
+  links: CustomerContactIndex200Links;
+  meta: CustomerContactIndex200Meta;
+};
+
 export type LeadSourcesIndex200 = {
   data: LeadSourceResource[];
 };
@@ -1685,6 +1949,72 @@ export const customerDestroy = (
 /**
  * @summary Display a listing of the resource
  */
+export const customerContactIndex = (
+    params?: CustomerContactIndexParams,
+ ) => {
+      return customInstance<CustomerContactIndex200>(
+      {url: `/customer-contact`, method: 'GET',
+        params
+    },
+      );
+    }
+
+/**
+ * @summary Store a newly created resource in storage
+ */
+export const customerContactStore = (
+    customerContactStoreRequest: CustomerContactStoreRequest,
+ ) => {
+      return customInstance<void>(
+      {url: `/customer-contact`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: customerContactStoreRequest
+    },
+      );
+    }
+
+/**
+ * @summary Display the specified resource
+ */
+export const customerContactShow = (
+    customerContact: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/customer-contact/${customerContact}`, method: 'GET'
+    },
+      );
+    }
+
+/**
+ * @summary Update the specified resource in storage
+ */
+export const customerContactUpdate = (
+    customerContact: string,
+    customerUpdateRequest: CustomerUpdateRequest,
+ ) => {
+      return customInstance<void>(
+      {url: `/customer-contact/${customerContact}`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: customerUpdateRequest
+    },
+      );
+    }
+
+/**
+ * @summary Remove the specified resource from storage
+ */
+export const customerContactDestroy = (
+    customerContact: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/customer-contact/${customerContact}`, method: 'DELETE'
+    },
+      );
+    }
+
+/**
+ * @summary Display a listing of the resource
+ */
 export const leadSourcesIndex = (
 
  ) => {
@@ -1845,6 +2175,11 @@ export type CustomerStoreResult = NonNullable<Awaited<ReturnType<typeof customer
 export type CustomerShowResult = NonNullable<Awaited<ReturnType<typeof customerShow>>>
 export type CustomerUpdateResult = NonNullable<Awaited<ReturnType<typeof customerUpdate>>>
 export type CustomerDestroyResult = NonNullable<Awaited<ReturnType<typeof customerDestroy>>>
+export type CustomerContactIndexResult = NonNullable<Awaited<ReturnType<typeof customerContactIndex>>>
+export type CustomerContactStoreResult = NonNullable<Awaited<ReturnType<typeof customerContactStore>>>
+export type CustomerContactShowResult = NonNullable<Awaited<ReturnType<typeof customerContactShow>>>
+export type CustomerContactUpdateResult = NonNullable<Awaited<ReturnType<typeof customerContactUpdate>>>
+export type CustomerContactDestroyResult = NonNullable<Awaited<ReturnType<typeof customerContactDestroy>>>
 export type LeadSourcesIndexResult = NonNullable<Awaited<ReturnType<typeof leadSourcesIndex>>>
 export type LeadSourcesStoreResult = NonNullable<Awaited<ReturnType<typeof leadSourcesStore>>>
 export type LeadSourcesShowResult = NonNullable<Awaited<ReturnType<typeof leadSourcesShow>>>
