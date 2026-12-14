@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router";
 
 import {
@@ -102,6 +102,17 @@ export const useCustomerContactSearch = ({
 
     setSearchParams({});
   };
+
+  useEffect(() => {
+    setSearchForm({
+      keyword: searchParams.get("keyword") ?? "",
+      id: searchParams.get("id") ?? "",
+      customerName: searchParams.get("customerName") ?? "",
+      email: searchParams.get("email") ?? "",
+      telMobile: searchParams.get("telMobile") ?? "",
+      activeOnly: searchParams.get("activeOnly") === "1",
+    });
+  }, [searchParams]);
 
   return {
     customerContacts,
