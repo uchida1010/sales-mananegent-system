@@ -38,7 +38,8 @@ class CustomerContactController extends Controller
             $customerName = $request->customerName;
 
             $query->whereHas('customer', function ($q) use ($customerName) {
-                $q->where('name', 'like', "%{$customerName}%");
+                $q->where('name', 'like', "%{$customerName}%")
+                    ->orWhere('name_kana', 'like', "%{$customerName}%");
             });
         }
 
