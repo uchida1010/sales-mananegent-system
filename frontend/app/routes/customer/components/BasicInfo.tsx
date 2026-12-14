@@ -208,22 +208,18 @@ export function BasicInfo({ users, leadSources, form, handleChange, errors }: Ba
 
         <div className="flex flex-col">
           <label className="mb-1 text-gray-600" htmlFor="lead_source_id">
-            <div className="text-sm font-medium">
-              リード獲得元
-              <span className="ml-2 rounded bg-red-500 px-1.5 py-0.5 text-xs font-semibold text-white">
-                必須
-              </span>
-            </div>
+            <div className="text-sm font-medium">リード獲得元</div>
           </label>
           <select
             id="lead_source_id"
             name="lead_source_id"
             required
-            value={form.lead_source_id}
+            value={form.lead_source_id ?? ""}
             onChange={(e) => handleChange("lead_source_id", e.target.value)}
             className="w-full rounded-md border border-gray-300 bg-white px-2 py-2 text-sm
                        outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
           >
+            <option value="">選択してください</option>
             {leadSources.map((leadSource) => (
               <option key={leadSource.id} value={leadSource.id}>
                 {leadSource.name}

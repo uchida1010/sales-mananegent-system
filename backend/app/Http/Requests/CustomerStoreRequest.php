@@ -140,7 +140,7 @@ class CustomerStoreRequest extends FormRequest
              *
              * 新規登録する取引先のリード獲得元IDを指定してください。
              * lead_sourcesテーブルに登録されているIDのみ指定できます。
-             * リード獲得元の入力は必須です。
+             * 必要がない場合は省略できます。
              *
              * 入力例：
              * - 1
@@ -148,7 +148,7 @@ class CustomerStoreRequest extends FormRequest
              *
              * @example 1
              */
-            'lead_source_id' => ['required', 'integer', 'exists:lead_sources,id'],
+            'lead_source_id' => ['nullable', 'integer', 'exists:lead_sources,id'],
 
             /**
              * 取引先の有効・無効を指定します。
@@ -678,6 +678,7 @@ class CustomerStoreRequest extends FormRequest
             'contacts.*.email' => '連絡先メールアドレス',
             'contacts.*.role' => '役割',
             'contacts.*.position' => '役職',
+            'contacts.*.is_active' => '有効状態',
             'contacts.*.remarks' => '連絡先備考',
 
             'deliveries' => '配送情報',

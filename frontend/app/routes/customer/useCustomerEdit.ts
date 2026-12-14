@@ -69,7 +69,7 @@ export const useCustomerEdit = (customer: CustomerResource) => {
     tel: customer.tel ?? "",
     fax: customer.fax ?? "",
     person_in_charge_id: customer.person_in_charge?.id ?? null,
-    lead_source_id: customer.lead_source!.id,
+    lead_source_id: customer.lead_source?.id ?? null,
     is_active: Boolean(customer.is_active),
     remarks: customer.remarks ?? "",
 
@@ -278,10 +278,6 @@ export const useCustomerEdit = (customer: CustomerResource) => {
       return;
     }
 
-    isSubmittingRef.current = true;
-
-    setIsSubmitting(true);
-
     setError("");
 
     const confirmed = window.confirm("本当に取引先を削除しますか？");
@@ -289,6 +285,10 @@ export const useCustomerEdit = (customer: CustomerResource) => {
     if (!confirmed) {
       return;
     }
+
+    isSubmittingRef.current = true;
+
+    setIsSubmitting(true);
 
     try {
       await customerDestroy(customer.id);

@@ -142,7 +142,7 @@ class CustomerUpdateRequest extends FormRequest
              *
              * 更新する取引先のリード獲得元IDを指定してください。
              * lead_sourcesテーブルに登録されているIDのみ指定できます。
-             * リード獲得元の入力は必須です。
+             * 必要がない場合は省略できます。
              *
              * 入力例：
              * - 1
@@ -150,7 +150,7 @@ class CustomerUpdateRequest extends FormRequest
              *
              * @example 1
              */
-            'lead_source_id' => ['required', 'integer', 'exists:lead_sources,id'],
+            'lead_source_id' => ['nullable', 'integer', 'exists:lead_sources,id'],
 
             /**
              * 取引先の有効・無効を指定します。
