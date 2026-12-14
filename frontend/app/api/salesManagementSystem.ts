@@ -621,13 +621,14 @@ export interface CustomerStoreRequest {
   /**
      * リード獲得元を指定します。 新規登録する取引先のリード獲得元IDを指定してください。
      * lead_sourcesテーブルに登録されているIDのみ指定できます。
-     * リード獲得元の入力は必須です。
+     * 必要がない場合は省略できます。
      *
      * 入力例：
      * - 1
      * - 2
+     * @nullable
      */
-  lead_source_id: number;
+  lead_source_id?: number | null;
   /**
      * 取引先の有効・無効を指定します。 新規登録する取引先が有効か無効かを指定してください。
      * 必要がない場合は省略できます。
@@ -954,13 +955,14 @@ export interface CustomerUpdateRequest {
   /**
      * リード獲得元を指定します。 更新する取引先のリード獲得元IDを指定してください。
      * lead_sourcesテーブルに登録されているIDのみ指定できます。
-     * リード獲得元の入力は必須です。
+     * 必要がない場合は省略できます。
      *
      * 入力例：
      * - 1
      * - 2
+     * @nullable
      */
-  lead_source_id: number;
+  lead_source_id?: number | null;
   /**
      * 取引先の有効・無効を指定します。 更新する取引先が有効か無効かを指定してください。
      * 必要がない場合は省略できます。
