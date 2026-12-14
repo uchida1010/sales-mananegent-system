@@ -13,13 +13,13 @@ class CustomerRelatedSeeder extends Seeder
     {
         Customer::all()->each(function (Customer $customer) {
             CustomerContact::factory()
-                ->count(rand(0, 3))
+                ->count(rand(1, 3))
                 ->create([
                     'customer_id' => $customer->id,
                 ]);
 
             CustomerDeliveryAddress::factory()
-                ->count(rand(0, 3))
+                ->count(rand(1, 3))
                 ->create([
                     'customer_id' => $customer->id,
                 ]);
