@@ -88,6 +88,12 @@ export interface CustomerContactResource {
 
 export interface CustomerContactStoreRequest {
   /**
+     * 連絡先の所属取引先IDを指定します。 新規登録する担当者が所属する取引先のIDを指定してください。
+     * 所属取引先IDの指定は必須です。
+     * 登録済みの取引先のIDのみ指定できます。
+     */
+  customer_id: number;
+  /**
      * 担当者の氏名を指定します。 新規登録する担当者の氏名を指定してください。
      * すべての担当者で氏名の入力が必須です。
      * 最大255文字まで入力できます。
@@ -1688,6 +1694,10 @@ export type CustomerContactIndex200 = {
   meta: CustomerContactIndex200Meta;
 };
 
+export type CustomerContactStore201 = {
+  data: CustomerContactResource;
+};
+
 export type LeadSourcesIndex200 = {
   data: LeadSourceResource[];
 };
@@ -1967,7 +1977,7 @@ export const customerContactIndex = (
 export const customerContactStore = (
     customerContactStoreRequest: CustomerContactStoreRequest,
  ) => {
-      return customInstance<void>(
+      return customInstance<CustomerContactStore201>(
       {url: `/customer-contact`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: customerContactStoreRequest
