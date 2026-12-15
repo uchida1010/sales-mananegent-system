@@ -25,6 +25,17 @@ class CustomerContactStoreRequest extends FormRequest
         return [
 
             /**
+             * 連絡先の所属取引先IDを指定します。
+             *
+             * 新規登録する担当者が所属する取引先のIDを指定してください。
+             * 所属取引先IDの指定は必須です。
+             * 登録済みの取引先のIDのみ指定できます。
+             *
+             * @example 1
+             */
+            'customer_id' => ['required', 'integer', 'exists:customers,id'],
+
+            /**
              * 担当者の氏名を指定します。
              *
              * 新規登録する担当者の氏名を指定してください。
@@ -180,6 +191,7 @@ class CustomerContactStoreRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'customer_id' => '所属取引先',
             'name' => '氏名',
             'name_kana' => 'よみがな',
             'tel' => '電話番号',

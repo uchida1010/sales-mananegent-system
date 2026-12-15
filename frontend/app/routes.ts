@@ -16,5 +16,6 @@ export default [
     route("customer/edit/:id", "routes/customer/edit.tsx"),
 
     route("customer-contact", "./routes/customer-contact/index.tsx"),
+    route("customer-contact/create", "./routes/customer-contact/create.tsx"),
   ]),
 ] satisfies RouteConfig;

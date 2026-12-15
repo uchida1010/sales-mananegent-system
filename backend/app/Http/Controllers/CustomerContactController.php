@@ -7,9 +7,17 @@ use App\Http\Requests\CustomerContactStoreRequest;
 use App\Http\Requests\CustomerUpdateRequest;
 use App\Http\Resources\CustomerContactResource;
 use App\Models\CustomerContact;
+use App\Services\CustomerContactService;
 
 class CustomerContactController extends Controller
 {
+    private CustomerContactService $service;
+
+    public function __construct(CustomerContactService $service)
+    {
+        $this->service = $service;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -68,7 +76,15 @@ class CustomerContactController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CustomerContactStoreRequest $request) {}
+    public function store(CustomerContactStoreRequest $request)
+    {
+
+        $customerContact = $this->service->create($request->validated());
+
+        return (new CustomerContactResource($customerContact))
+            ->response()
+            ->setStatusCode(201);
+    }
 
     /**
      * Display the specified resource.

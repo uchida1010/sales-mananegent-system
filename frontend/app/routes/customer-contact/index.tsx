@@ -64,6 +64,8 @@ export default function CustomerContactIndex({
     clearSearch,
   } = useCustomerContactSearch(loaderData);
 
+  const navigate = useNavigate();
+
   return (
     <>
       <div className="flex min-h-screen bg-gray-100">
@@ -72,6 +74,7 @@ export default function CustomerContactIndex({
           <h1 className="font-bold"> 連絡先一覧</h1>
           <div className="flex gap-4 mt-2">
             <button
+              onClick={() => navigate("/customer-contact/create")}
               className="bg-blue-500 text-white px-3 py-1 rounded-sm
                     hover:bg-blue-600 active:bg-blue-700 transition-colors"
             >
